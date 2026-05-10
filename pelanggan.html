@@ -5,98 +5,130 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pelanggan - Air Bersih Sumber Agung</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="sidebar" id="sidebar">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <div class="logo-small">💧</div>
-            <div class="sidebar-title">
-                <span class="title-main">Sumber Agung</span>
-                <span class="title-sub">Admin Panel</span>
+            <div class="sidebar-logo">
+                <div class="logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div style="font-weight: 700;">Sumber Agung</div>
+                    <div style="font-size: var(--text-xs); opacity: 0.7;">Admin Panel</div>
+                </div>
             </div>
         </div>
-
         <nav class="sidebar-nav">
             <a href="dashboard.html" class="nav-item">
-                <span class="nav-icon">🏠</span>
-                <span class="nav-text">Dashboard</span>
+                <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></span>
+                Dashboard
             </a>
             <a href="pelanggan.html" class="nav-item active">
-                <span class="nav-icon">👥</span>
-                <span class="nav-text">Pelanggan</span>
+                <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+                Pelanggan
             </a>
             <a href="tagihan.html" class="nav-item">
-                <span class="nav-icon">📋</span>
-                <span class="nav-text">Input Tagihan</span>
+                <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></span>
+                Input Tagihan
             </a>
             <a href="rekap.html" class="nav-item">
-                <span class="nav-icon">📊</span>
-                <span class="nav-text">Rekap</span>
+                <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>
+                Rekap & Laporan
             </a>
             <a href="pengaturan.html" class="nav-item">
-                <span class="nav-icon">⚙️</span>
-                <span class="nav-text">Pengaturan</span>
+                <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span>
+                Pengaturan
             </a>
-            <a href="#" class="nav-item" id="logoutBtn">
-                <span class="nav-icon">🚪</span>
-                <span class="nav-text">Logout</span>
+            <a href="#" class="nav-item" id="logoutBtn" style="margin-top: var(--space-6);">
+                <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg></span>
+                Logout
             </a>
         </nav>
+    </aside>
 
-        <div class="sidebar-footer">
-            <div class="petugas-info">
-                <span class="petugas-nama" id="petugasNama">Petugas</span>
-            </div>
-        </div>
-    </div>
-
+    <!-- Main Content -->
     <div class="main-content" id="mainContent">
-        <header class="top-header">
-            <button class="hamburger" id="hamburgerBtn">☰</button>
-            <h1>Manajemen Pelanggan</h1>
-            <div class="header-date" id="headerDate"></div>
+        <header class="header">
+            <div class="header-left">
+                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <div>
+                    <h1 style="font-size: var(--text-xl); font-weight: 700; color: var(--gray-900); margin: 0;">Manajemen Pelanggan</h1>
+                    <p style="font-size: var(--text-sm); color: var(--gray-500); margin: 0;">Kelola data pelanggan PDAM</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div>
+                        <div style="font-weight: 600; font-size: var(--text-sm);" id="petugasNama">Petugas</div>
+                        <div style="font-size: var(--text-xs); color: var(--gray-500);">Administrator</div>
+                    </div>
+                </div>
+            </div>
         </header>
 
-        <div class="content-wrapper">
-            <!-- Search dan Actions -->
-            <div class="card mb-2">
+        <div class="page-content">
+            <!-- Search & Action Bar -->
+            <div class="card mb-6">
                 <div class="card-body">
-                    <div class="search-bar">
-                        <input type="text" id="searchInput" class="form-control search-input" placeholder="Cari nama, ID, atau alamat pelanggan...">
+                    <div class="flex gap-4 items-center" style="flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 250px; position: relative;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%);">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            <input type="text" id="searchInput" class="form-control" placeholder="Cari nama, ID, alamat, atau nomor HP..." style="padding-left: 42px;">
+                        </div>
+                        <button class="btn btn-outline" id="btnCetakDaftar" type="button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                            Cetak Daftar
+                        </button>
                         <button class="btn btn-primary" id="btnTambahPelanggan">
-                            <span>➕</span>
-                            <span>Tambah Pelanggan</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            Tambah Pelanggan
                         </button>
                     </div>
-                    <div class="search-info text-secondary text-center mt-1" id="searchInfo"></div>
+                    <div class="text-sm text-gray-500 mt-3" id="searchInfo">Memuat data...</div>
                 </div>
             </div>
 
             <!-- Tabel Pelanggan -->
             <div class="card">
                 <div class="card-header">
-                    <h2>📋 Daftar Pelanggan</h2>
+                    <h3 class="flex items-center gap-2" style="margin: 0;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-600)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        Daftar Pelanggan
+                    </h3>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="data-table searchable-table" id="tabelPelanggan">
+                        <table class="table data-table" id="tabelPelanggan">
                             <thead>
                                 <tr>
-                                    <th data-sortable>No</th>
-                                    <th data-sortable>ID Pelanggan</th>
-                                    <th data-sortable>Nama</th>
-                                    <th data-sortable>Alamat</th>
-                                    <th data-sortable>RT</th>
-                                    <th data-sortable>No Meter</th>
-                                    <th data-sortable>No HP</th>
-                                    <th data-sortable>Status</th>
+                                    <th>No</th>
+                                    <th>ID Pelanggan</th>
+                                    <th>Nama</th>
+                                    <th>Alamat</th>
+                                    <th>RT</th>
+                                    <th>No Meter</th>
+                                    <th>No HP</th>
+                                    <th>Status</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="tabelPelangganBody">
-                                <tr>
-                                    <td colspan="9" class="text-center">Memuat data...</td>
-                                </tr>
+                                <tr><td colspan="9" class="text-center" style="padding: var(--space-8);">
+                                    <div class="spinner" style="margin: 0 auto var(--space-3);"></div>
+                                    <span class="text-gray-500">Memuat data pelanggan...</span>
+                                </td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -110,41 +142,37 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3 class="modal-title" id="modalPelangganTitle">Tambah Pelanggan Baru</h3>
-                <button class="modal-close" onclick="tutupModalPelanggan()">&times;</button>
+                <button class="modal-close" onclick="tutupModalPelanggan()" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body">
                 <form id="formPelanggan">
                     <input type="hidden" id="idPelanggan">
-                    
-                    <div class="form-row">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="form-group">
-                            <label for="namaPelanggan">Nama Lengkap *</label>
+                            <label for="namaPelanggan" class="form-label">Nama Lengkap *</label>
                             <input type="text" id="namaPelanggan" class="form-control" required placeholder="Masukkan nama lengkap">
                         </div>
                         <div class="form-group">
-                            <label for="noHp">No HP *</label>
+                            <label for="noHp" class="form-label">No HP *</label>
                             <input type="tel" id="noHp" class="form-control" required placeholder="08xx-xxxx-xxxx">
                         </div>
                     </div>
-
                     <div class="form-group">
-                        <label for="alamat">Alamat Lengkap *</label>
+                        <label for="alamat" class="form-label">Alamat Lengkap *</label>
                         <input type="text" id="alamat" class="form-control" required placeholder="Jl. Contoh No. 123">
                     </div>
-
-                    <div class="form-row">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="form-group">
-                            <label for="rt">RT *</label>
+                            <label for="rt" class="form-label">RT *</label>
                             <input type="text" id="rt" class="form-control" required placeholder="001">
                         </div>
                         <div class="form-group">
-                            <label for="noMeter">No Meter *</label>
+                            <label for="noMeter" class="form-label">No Meter *</label>
                             <input type="text" id="noMeter" class="form-control" required placeholder="MTR-001">
                         </div>
                     </div>
-
                     <div class="form-group">
-                        <label for="statusAktif">Status</label>
+                        <label for="statusAktif" class="form-label">Status</label>
                         <select id="statusAktif" class="form-control">
                             <option value="Aktif">Aktif</option>
                             <option value="Nonaktif">Nonaktif</option>
@@ -154,163 +182,139 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" onclick="tutupModalPelanggan()">Batal</button>
-                <button type="button" class="btn btn-primary" id="btnSimpanPelanggan">Simpan</button>
+                <button type="button" class="btn btn-primary" id="btnSimpanPelanggan">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    Simpan
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div class="toast" id="toast">
-        <span class="toast-message" id="toastMessage"></span>
-    </div>
+    <div class="toast" id="toast"><span class="toast-message" id="toastMessage"></span></div>
 
     <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/print.js"></script>
     <script>
-        // Cek autentikasi
-        if (!checkAuth()) {
+        if (!localStorage.getItem('token') || !localStorage.getItem('nama_petugas')) {
             window.location.href = 'login.html';
         }
 
-        // Global variables
         let dataPelanggan = [];
         let isEditMode = false;
 
-        // Initialize
         document.addEventListener('DOMContentLoaded', function() {
-            document.getElementById('petugasNama').textContent = sessionStorage.getItem('nama_petugas') || 'Petugas';
-            document.getElementById('headerDate').textContent = formatTanggalIndonesia(new Date());
-            
+            const petugasNama = localStorage.getItem('nama_petugas') || 'Petugas';
+            document.getElementById('petugasNama').textContent = petugasNama;
+            document.getElementById('userAvatar').textContent = petugasNama.charAt(0).toUpperCase();
             loadPelanggan();
             setupEventListeners();
         });
 
-        // Setup event listeners
         function setupEventListeners() {
-            // Search
             document.getElementById('searchInput').addEventListener('input', debounce(function(e) {
                 searchPelanggan(e.target.value);
             }, 300));
-
-            // Tambah pelanggan
             document.getElementById('btnTambahPelanggan').addEventListener('click', bukaModalTambah);
-
-            // Simpan pelanggan
+            document.getElementById('btnCetakDaftar').addEventListener('click', function() {
+                if (!dataPelanggan || dataPelanggan.length === 0) {
+                    showToast('Tidak ada data untuk dicetak', 'warning');
+                    return;
+                }
+                printDaftarPelanggan(dataPelanggan);
+            });
             document.getElementById('btnSimpanPelanggan').addEventListener('click', simpanPelanggan);
-
-            // Form submit
             document.getElementById('formPelanggan').addEventListener('submit', function(e) {
                 e.preventDefault();
                 simpanPelanggan();
             });
-
-            // Logout
             document.getElementById('logoutBtn').addEventListener('click', function(e) {
                 e.preventDefault();
-                logout();
-            });
-
-            // Mobile menu
-            document.getElementById('hamburgerBtn').addEventListener('click', function() {
-                document.getElementById('sidebar').classList.toggle('open');
-            });
-
-            // Close modal on backdrop click
-            document.getElementById('modalPelanggan').addEventListener('click', function(e) {
-                if (e.target === this) {
-                    tutupModalPelanggan();
+                if (confirm('Yakin ingin logout?')) {
+                    ['token','nama_petugas','level','username','login_time','session_expiry'].forEach(k => localStorage.removeItem(k));
+                    window.location.href = 'login.html';
                 }
             });
+            document.getElementById('hamburgerBtn').addEventListener('click', function() {
+                document.getElementById('sidebar').classList.toggle('collapsed');
+                document.getElementById('mainContent').classList.toggle('expanded');
+            });
+            document.getElementById('modalPelanggan').addEventListener('click', function(e) {
+                if (e.target === this) tutupModalPelanggan();
+            });
         }
 
-        // Load data pelanggan
         async function loadPelanggan() {
             try {
-                showLoading('Memuat data pelanggan...');
-                
-                const response = await apiGetPelanggan();
+                const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 10000));
+                const response = await Promise.race([apiGetPelanggan(), timeoutPromise]);
                 dataPelanggan = response || [];
-                
                 tampilkanTabelPelanggan(dataPelanggan);
                 updateSearchInfo(dataPelanggan.length, 0);
-                
             } catch (error) {
                 console.error('Error loading pelanggan:', error);
-                showToast('Gagal memuat data pelanggan', 'error');
-                document.getElementById('tabelPelangganBody').innerHTML = 
-                    '<tr><td colspan="9" class="text-center text-danger">Gagal memuat data</td></tr>';
-            } finally {
-                hideLoading();
+                document.getElementById('tabelPelangganBody').innerHTML =
+                    '<tr><td colspan="9" class="text-center" style="padding: var(--space-8);"><span class="text-gray-500">Gagal memuat data. Periksa koneksi internet Anda.</span></td></tr>';
+                document.getElementById('searchInfo').textContent = 'Gagal memuat data';
             }
         }
 
-        // Tampilkan tabel pelanggan
         function tampilkanTabelPelanggan(pelanggan) {
             const tbody = document.getElementById('tabelPelangganBody');
-            
             if (pelanggan.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="9" class="text-center">Tidak ada data pelanggan</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="9" class="text-center" style="padding: var(--space-8);"><span class="text-gray-500">Tidak ada data pelanggan</span></td></tr>';
                 return;
             }
-
             tbody.innerHTML = pelanggan.map((p, index) => `
                 <tr>
                     <td class="text-center">${index + 1}</td>
-                    <td><strong>${p.id_pelanggan}</strong></td>
-                    <td>${p.nama}</td>
+                    <td><strong class="font-mono">${p.id_pelanggan}</strong></td>
+                    <td class="font-semibold">${p.nama}</td>
                     <td>${p.alamat}</td>
                     <td class="text-center">${p.rt || '-'}</td>
-                    <td class="text-center">${p.no_meter}</td>
+                    <td class="text-center font-mono">${p.no_meter}</td>
                     <td class="text-center">${p.no_hp || '-'}</td>
                     <td class="text-center">
-                        <span class="badge ${p.status_aktif === 'Aktif' ? 'badge-success' : 'badge-danger'}">
+                        <span class="badge ${p.status_aktif === 'Aktif' ? 'badge-success' : 'badge-error'}">
                             ${p.status_aktif || 'Aktif'}
                         </span>
                     </td>
                     <td class="text-center">
-                        <button class="btn btn-sm btn-primary" onclick="editPelanggan('${p.id_pelanggan}')" title="Edit">
-                            ✏️
+                        <button class="btn btn-sm btn-outline" onclick="editPelanggan('${p.id_pelanggan}')" title="Edit">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                         </button>
-                        <button class="btn btn-sm btn-warning" onclick="toggleStatus('${p.id_pelanggan}')" title="${p.status_aktif === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan'}">
-                            ${p.status_aktif === 'Aktif' ? '🔒' : '🔓'}
+                        <button class="btn btn-sm ${p.status_aktif === 'Aktif' ? 'btn-warning' : 'btn-secondary'}" onclick="toggleStatus('${p.id_pelanggan}')" title="${p.status_aktif === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan'}">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                         </button>
                     </td>
                 </tr>
             `).join('');
         }
 
-        // Search pelanggan
         function searchPelanggan(query) {
             if (!query) {
                 tampilkanTabelPelanggan(dataPelanggan);
                 updateSearchInfo(dataPelanggan.length, 0);
                 return;
             }
-
-            const filtered = dataPelanggan.filter(p => 
-                p.id_pelanggan.toLowerCase().includes(query.toLowerCase()) ||
-                p.nama.toLowerCase().includes(query.toLowerCase()) ||
-                p.alamat.toLowerCase().includes(query.toLowerCase()) ||
-                (p.no_hp && p.no_hp.includes(query)) ||
-                (p.rt && p.rt.toLowerCase().includes(query.toLowerCase()))
+            const q = query.toLowerCase();
+            const filtered = dataPelanggan.filter(p =>
+                (p.id_pelanggan || '').toLowerCase().includes(q) ||
+                (p.nama || '').toLowerCase().includes(q) ||
+                (p.alamat || '').toLowerCase().includes(q) ||
+                (p.no_hp || '').includes(query) ||
+                (p.rt || '').toLowerCase().includes(q)
             );
-
             tampilkanTabelPelanggan(filtered);
             updateSearchInfo(filtered.length, query.length);
         }
 
-        // Update search info
         function updateSearchInfo(count, queryLength) {
-            const infoElement = document.getElementById('searchInfo');
-            if (queryLength > 0) {
-                infoElement.textContent = `Menampilkan ${count} hasil pencarian`;
-            } else {
-                infoElement.textContent = `Total ${count} pelanggan`;
-            }
+            const el = document.getElementById('searchInfo');
+            el.textContent = queryLength > 0 ? `Menampilkan ${count} hasil pencarian` : `Total ${count} pelanggan`;
         }
 
-        // Buka modal tambah pelanggan
         function bukaModalTambah() {
             isEditMode = false;
             document.getElementById('modalPelangganTitle').textContent = 'Tambah Pelanggan Baru';
@@ -320,41 +324,30 @@
             document.getElementById('modalPelanggan').classList.add('show');
         }
 
-        // Edit pelanggan
         function editPelanggan(idPelanggan) {
-            const pelanggan = dataPelanggan.find(p => p.id_pelanggan === idPelanggan);
-            if (!pelanggan) return;
-
+            const p = dataPelanggan.find(x => x.id_pelanggan === idPelanggan);
+            if (!p) return;
             isEditMode = true;
             document.getElementById('modalPelangganTitle').textContent = 'Edit Pelanggan';
-            
-            // Isi form
-            document.getElementById('idPelanggan').value = pelanggan.id_pelanggan;
-            document.getElementById('namaPelanggan').value = pelanggan.nama;
-            document.getElementById('alamat').value = pelanggan.alamat;
-            document.getElementById('rt').value = pelanggan.rt || '';
-            document.getElementById('noMeter').value = pelanggan.no_meter;
-            document.getElementById('noHp').value = pelanggan.no_hp || '';
-            document.getElementById('statusAktif').value = pelanggan.status_aktif || 'Aktif';
-            
+            document.getElementById('idPelanggan').value = p.id_pelanggan;
+            document.getElementById('namaPelanggan').value = p.nama;
+            document.getElementById('alamat').value = p.alamat;
+            document.getElementById('rt').value = p.rt || '';
+            document.getElementById('noMeter').value = p.no_meter;
+            document.getElementById('noHp').value = p.no_hp || '';
+            document.getElementById('statusAktif').value = p.status_aktif || 'Aktif';
             document.getElementById('modalPelanggan').classList.add('show');
         }
 
-        // Tutup modal pelanggan
         function tutupModalPelanggan() {
             document.getElementById('modalPelanggan').classList.remove('show');
             document.getElementById('formPelanggan').reset();
         }
 
-        // Simpan pelanggan
         async function simpanPelanggan() {
             const form = document.getElementById('formPelanggan');
-            if (!form.checkValidity()) {
-                form.reportValidity();
-                return;
-            }
-
-            const pelangganData = {
+            if (!form.checkValidity()) { form.reportValidity(); return; }
+            const data = {
                 nama: document.getElementById('namaPelanggan').value.trim(),
                 alamat: document.getElementById('alamat').value.trim(),
                 rt: document.getElementById('rt').value.trim(),
@@ -362,22 +355,49 @@
                 no_hp: document.getElementById('noHp').value.trim(),
                 status_aktif: document.getElementById('statusAktif').value
             };
-
-            const btnSimpan = document.getElementById('btnSimpanPelanggan');
-            const originalText = btnSimpan.textContent;
-            
+            const btn = document.getElementById('btnSimpanPelanggan');
+            const originalHTML = btn.innerHTML;
             try {
-                btnSimpan.disabled = true;
-                btnSimpan.innerHTML = '<div class="spinner-small"></div> Menyimpan...';
-
+                btn.disabled = true;
+                btn.innerHTML = '<div class="spinner" style="width:16px;height:16px;"></div> Menyimpan...';
                 let response;
-                if (isEditMode) {
-                    pelangganData.id_pelanggan = document.getElementById('idPelanggan').value;
-                    response = await apiUpdatePelanggan(pelangganData.id_pelanggan, pelangganData);
-                } else {
-                    response = await apiAddPelanggan(pelangganData);
+                try {
+                    if (isEditMode) {
+                        data.id_pelanggan = document.getElementById('idPelanggan').value;
+                        response = await apiUpdatePelanggan(data.id_pelanggan, data);
+                    } else {
+                        response = await apiAddPelanggan(data);
+                    }
+                } catch (apiError) {
+                    // Workaround: Apps Script kadang execute sukses tapi response tidak sampai
+                    // Verifikasi dengan reload data
+                    console.warn('API error, verifying via reload:', apiError);
+                    btn.innerHTML = '<div class="spinner" style="width:16px;height:16px;"></div> Verifikasi...';
+                    await loadPelanggan();
+                    if (isEditMode) {
+                        const id = document.getElementById('idPelanggan').value;
+                        const updated = dataPelanggan.find(p => p.id_pelanggan === id);
+                        const isMatched = updated && updated.nama === data.nama
+                            && updated.alamat === data.alamat
+                            && String(updated.rt) === String(data.rt)
+                            && updated.no_meter === data.no_meter
+                            && (updated.no_hp || '') === data.no_hp
+                            && updated.status_aktif === data.status_aktif;
+                        if (isMatched) {
+                            response = { success: true };
+                        } else {
+                            throw apiError;
+                        }
+                    } else {
+                        // Untuk add, cek apakah no_meter terbaru match
+                        const created = dataPelanggan.find(p => p.no_meter === data.no_meter && p.nama === data.nama);
+                        if (created) {
+                            response = { success: true };
+                        } else {
+                            throw apiError;
+                        }
+                    }
                 }
-
                 if (response.success) {
                     showToast(isEditMode ? 'Pelanggan berhasil diupdate!' : 'Pelanggan berhasil ditambahkan!', 'success');
                     tutupModalPelanggan();
@@ -386,28 +406,34 @@
                     showToast(response.message || 'Gagal menyimpan data', 'error');
                 }
             } catch (error) {
-                console.error('Error saving pelanggan:', error);
-                showToast('Terjadi kesalahan saat menyimpan data', 'error');
+                console.error('Error saat menyimpan pelanggan:', error);
+                showToast('Error: ' + (error.message || 'Terjadi kesalahan saat menyimpan'), 'error');
             } finally {
-                btnSimpan.disabled = false;
-                btnSimpan.textContent = originalText;
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
             }
         }
 
-        // Toggle status pelanggan
         async function toggleStatus(idPelanggan) {
-            const pelanggan = dataPelanggan.find(p => p.id_pelanggan === idPelanggan);
-            if (!pelanggan) return;
-
-            const action = pelanggan.status_aktif === 'Aktif' ? 'menonaktifkan' : 'mengaktifkan';
-            const confirmMessage = `Apakah Anda yakin ingin ${action} pelanggan ${pelanggan.nama}?`;
-
-            if (!await showConfirm(confirmMessage)) return;
-
+            const p = dataPelanggan.find(x => x.id_pelanggan === idPelanggan);
+            if (!p) return;
+            const action = p.status_aktif === 'Aktif' ? 'menonaktifkan' : 'mengaktifkan';
+            if (!confirm(`Yakin ingin ${action} pelanggan ${p.nama}?`)) return;
+            const newStatus = p.status_aktif === 'Aktif' ? 'Nonaktif' : 'Aktif';
             try {
-                const newStatus = pelanggan.status_aktif === 'Aktif' ? 'Nonaktif' : 'Aktif';
-                const response = await apiUpdatePelanggan(idPelanggan, { status_aktif: newStatus });
-
+                let response;
+                try {
+                    response = await apiUpdatePelanggan(idPelanggan, { status_aktif: newStatus });
+                } catch (apiError) {
+                    // Verifikasi via reload (workaround Apps Script JSONP delivery issue)
+                    await loadPelanggan();
+                    const updated = dataPelanggan.find(x => x.id_pelanggan === idPelanggan);
+                    if (updated && updated.status_aktif === newStatus) {
+                        response = { success: true };
+                    } else {
+                        throw apiError;
+                    }
+                }
                 if (response.success) {
                     showToast(`Pelanggan berhasil ${action}!`, 'success');
                     loadPelanggan();
@@ -415,53 +441,9 @@
                     showToast(response.message || 'Gagal mengupdate status', 'error');
                 }
             } catch (error) {
-                console.error('Error toggling status:', error);
                 showToast('Terjadi kesalahan', 'error');
             }
         }
     </script>
-
-    <style>
-        .badge {
-            padding: 4px 8px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-        
-        .badge-success {
-            background: rgba(76, 175, 80, 0.1);
-            color: var(--success-color);
-        }
-        
-        .badge-danger {
-            background: rgba(244, 67, 54, 0.1);
-            color: var(--danger-color);
-        }
-
-        .loading-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-        }
-
-        .loading-content {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            text-align: center;
-        }
-
-        .loading-content .spinner {
-            margin: 0 auto 15px;
-        }
-    </style>
 </body>
 </html>

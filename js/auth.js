@@ -5,8 +5,8 @@
  * @returns {boolean} - True jika sudah login
  */
 function checkAuth() {
-    const token = sessionStorage.getItem('token');
-    const namaPetugas = sessionStorage.getItem('nama_petugas');
+    const token = localStorage.getItem('token');
+    const namaPetugas = localStorage.getItem('nama_petugas');
     
     if (!token || !namaPetugas) {
         return false;
@@ -30,15 +30,15 @@ async function login(username, password) {
         
         if (response.success && response.token) {
             // Simpan session data
-            sessionStorage.setItem('token', response.token);
-            sessionStorage.setItem('nama_petugas', response.nama_petugas || username);
-            sessionStorage.setItem('level', response.level || 'admin');
-            sessionStorage.setItem('username', username);
-            sessionStorage.setItem('login_time', Date.now().toString());
+            localStorage.setItem('token', response.token);
+            localStorage.setItem('nama_petugas', response.nama_petugas || username);
+            localStorage.setItem('level', response.level || 'admin');
+            localStorage.setItem('username', username);
+            localStorage.setItem('login_time', Date.now().toString());
             
             // Set expiry session (24 jam)
             const expiryTime = Date.now() + (24 * 60 * 60 * 1000);
-            sessionStorage.setItem('session_expiry', expiryTime.toString());
+            localStorage.setItem('session_expiry', expiryTime.toString());
             
             return true;
         } else {
@@ -55,12 +55,12 @@ async function login(username, password) {
  */
 function logout() {
     // Clear session storage
-    sessionStorage.removeItem('token');
-    sessionStorage.removeItem('nama_petugas');
-    sessionStorage.removeItem('level');
-    sessionStorage.removeItem('username');
-    sessionStorage.removeItem('login_time');
-    sessionStorage.removeItem('session_expiry');
+    localStorage.removeItem('token');
+    localStorage.removeItem('nama_petugas');
+    localStorage.removeItem('level');
+    localStorage.removeItem('username');
+    localStorage.removeItem('login_time');
+    localStorage.removeItem('session_expiry');
     
     // Redirect ke login
     window.location.href = 'login.html';
@@ -90,12 +90,17 @@ async function validateToken(token) {
  * @returns {boolean} - True jika session expired
  */
 function isSessionExpired() {
-    const expiryTime = sessionStorage.getItem('session_expiry');
-    
-    if (!expiryTime) {
-        return true;
+    // Jika tidak ada token, anggap sudah logout (bukan expired)
+    if (!localStorage.getItem('token')) {
+        return false;
     }
-    
+    const expiryTime = localStorage.getItem('session_expiry');
+    // Jika token ada tapi expiry belum di-set, anggap masih valid (set ulang 24 jam)
+    if (!expiryTime) {
+        const newExpiry = Date.now() + (24 * 60 * 60 * 1000);
+        localStorage.setItem('session_expiry', newExpiry.toString());
+        return false;
+    }
     return Date.now() > parseInt(expiryTime);
 }
 
@@ -116,7 +121,7 @@ function checkSessionExpiry() {
  */
 function extendSession() {
     const expiryTime = Date.now() + (24 * 60 * 60 * 1000);
-    sessionStorage.setItem('session_expiry', expiryTime.toString());
+    localStorage.setItem('session_expiry', expiryTime.toString());
 }
 
 /**
@@ -125,11 +130,11 @@ function extendSession() {
  */
 function getCurrentUser() {
     return {
-        token: sessionStorage.getItem('token'),
-        nama_petugas: sessionStorage.getItem('nama_petugas'),
-        level: sessionStorage.getItem('level'),
-        username: sessionStorage.getItem('username'),
-        login_time: sessionStorage.getItem('login_time')
+        token: localStorage.getItem('token'),
+        nama_petugas: localStorage.getItem('nama_petugas'),
+        level: localStorage.getItem('level'),
+        username: localStorage.getItem('username'),
+        login_time: localStorage.getItem('login_time')
     };
 }
 
@@ -138,7 +143,7 @@ function getCurrentUser() {
  * @returns {boolean} - True jika admin
  */
 function isAdmin() {
-    const level = sessionStorage.getItem('level');
+    const level = localStorage.getItem('level');
     return level === 'admin' || level === 'superadmin';
 }
 
@@ -147,7 +152,7 @@ function isAdmin() {
  * @returns {boolean} - True jika petugas
  */
 function isPetugas() {
-    const level = sessionStorage.getItem('level');
+    const level = localStorage.getItem('level');
     return level === 'petugas' || level === 'admin' || level === 'superadmin';
 }
 
@@ -155,7 +160,7 @@ function isPetugas() {
  * Redirect berdasarkan level user
  */
 function redirectByLevel() {
-    const level = sessionStorage.getItem('level');
+    const level = localStorage.getItem('level');
     
     if (!level) {
         window.location.href = 'login.html';
@@ -235,7 +240,7 @@ function protectPage(allowedLevels = ['admin', 'superadmin', 'petugas']) {
     }
     
     // Cek level user
-    const userLevel = sessionStorage.getItem('level');
+    const userLevel = localStorage.getItem('level');
     if (!allowedLevels.includes(userLevel)) {
         showToast('Anda tidak memiliki izin mengakses halaman ini.', 'error');
         window.location.href = 'dashboard.html';

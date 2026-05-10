@@ -1,6 +1,6 @@
 // ===== KONFIGURASI API =====
 // Ganti URL ini dengan URL Google Apps Script Web App Anda setelah deployment
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby_g3DZ4LRjY0yZv-8El6awdznfkn5edVG4DeUbibCs4zgc1un7nQ2QkkZrDlagGE2K/exec' ;
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby_g3DZ4LRjY0yZv-8El6awdznfkn5edVG4DeUbibCs4zgc1un7nQ2QkkZrDlagGE2K/exec';
 
 // ===== FUNGSI API UTAMA =====
 
@@ -21,6 +21,9 @@ async function fetchWithJSONP(url, params = {}) {
             .join('&');
         
         const fullUrl = `${url}?${queryString}`;
+        
+        // Debug: log URL panjang dan action
+        console.log('[API] →', params.action, 'URL length:', fullUrl.length);
         
         // Langsung gunakan JSONP untuk Google Apps Script
         fetchWithJSONPFallback(fullUrl, resolve, reject);
@@ -71,9 +74,10 @@ function fetchWithJSONPFallback(url, resolve, reject) {
     };
     
     // Handle script error
-    script.onerror = function() {
+    script.onerror = function(e) {
         cleanup();
-        reject(new Error('Failed to load script'));
+        console.error('[API] Failed URL:', script.src);
+        reject(new Error('Failed to load script. Cek URL di console & coba buka URL itu di tab baru untuk lihat error backend.'));
     };
     
     // Handle script load (untuk debugging)
@@ -124,169 +128,61 @@ async function apiLogin(username, password) {
 
 /**
  * API untuk mendapatkan data pelanggan
- * @param {string} status - Filter status (aktif/nonaktif)
- * @returns {Promise} - Array pelanggan
+ * @param {string} id - ID pelanggan (opsional)
+ * @returns {Promise} - Data pelanggan
  */
-async function apiGetPelanggan(status = 'aktif') {
-    return fetchWithJSONP(SCRIPT_URL, {
-        action: 'getPelanggan',
-        status: status
-    });
-}
-
-/**
- * API untuk menambah pelanggan baru
- * @param {object} pelangganData - Data pelanggan
- * @returns {Promise} - Response status
- */
-async function apiAddPelanggan(pelangganData) {
-    return postWithData(SCRIPT_URL, {
-        action: 'addPelanggan',
-        ...pelangganData,
-        token: sessionStorage.getItem('token')
-    });
-}
-
-/**
- * API untuk update data pelanggan
- * @param {string} idPelanggan - ID pelanggan
- * @param {object} pelangganData - Data pelanggan yang diupdate
- * @returns {Promise} - Response status
- */
-async function apiUpdatePelanggan(idPelanggan, pelangganData) {
-    return postWithData(SCRIPT_URL, {
-        action: 'updatePelanggan',
-        id_pelanggan: idPelanggan,
-        ...pelangganData,
-        token: sessionStorage.getItem('token')
-    });
-}
-
-/**
- * API untuk menonaktifkan pelanggan
- * @param {string} idPelanggan - ID pelanggan
- * @returns {Promise} - Response status
- */
-async function apiDeletePelanggan(idPelanggan) {
-    return postWithData(SCRIPT_URL, {
-        action: 'deletePelanggan',
-        id_pelanggan: idPelanggan,
-        token: sessionStorage.getItem('token')
-    });
-}
-
-/**
- * API untuk mendapatkan data tagihan
- * @param {number} bulan - Bulan (1-12)
- * @param {number} tahun - Tahun
- * @param {string} status - Filter status (Lunas/Belum)
- * @returns {Promise} - Array tagihan
- */
-async function apiGetTagihan(bulan = null, tahun = null, status = null) {
-    const params = {
-        action: 'getTagihan'
-    };
-    
-    if (bulan) params.bulan = bulan;
-    if (tahun) params.tahun = tahun;
-    if (status) params.status = status;
+async function apiGetPelanggan(id = null) {
+    const params = { action: 'getPelanggan' };
+    if (id) params.id = id;
     
     return fetchWithJSONP(SCRIPT_URL, params);
 }
 
 /**
- * API untuk mendapatkan riwayat tagihan satu pelanggan
- * @param {string} idPelanggan - ID pelanggan
- * @returns {Promise} - Array tagihan pelanggan
+ * API untuk menambah pelanggan baru
+ * @param {object} pelanggan - Data pelanggan
+ * @returns {Promise} - Response
  */
-async function apiGetTagihanPelanggan(idPelanggan) {
+async function apiAddPelanggan(pelanggan) {
     return fetchWithJSONP(SCRIPT_URL, {
-        action: 'getTagihanPelanggan',
-        id_pelanggan: idPelanggan
+        action: 'addPelanggan',
+        ...pelanggan,
+        token: localStorage.getItem('token') || ''
     });
 }
 
 /**
- * API untuk menambah tagihan baru
- * @param {object} tagihanData - Data tagihan
- * @returns {Promise} - Response status
+ * API untuk mengupdate data pelanggan
+ * @param {string} id - ID pelanggan
+ * @param {object} data - Data yang akan diupdate
+ * @returns {Promise} - Response
  */
-async function apiAddTagihan(tagihanData) {
-    return postWithData(SCRIPT_URL, {
-        action: 'addTagihan',
-        ...tagihanData,
-        token: sessionStorage.getItem('token')
-    });
-}
-
-/**
- * API untuk update status pembayaran tagihan
- * @param {string} idTagihan - ID tagihan
- * @param {string} status - Status baru (Lunas/Belum)
- * @param {string} tanggalBayar - Tanggal pembayaran
- * @returns {Promise} - Response status
- */
-async function apiUpdateStatusBayar(idTagihan, status, tanggalBayar = null) {
-    return postWithData(SCRIPT_URL, {
-        action: 'updateStatusBayar',
-        id_tagihan: idTagihan,
-        status: status,
-        tanggal_bayar: tanggalBayar,
-        token: sessionStorage.getItem('token')
-    });
-}
-
-/**
- * API untuk mendapatkan meter terakhir pelanggan
- * @param {string} idPelanggan - ID pelanggan
- * @returns {Promise} - Data meter terakhir
- */
-async function apiGetMeterTerakhir(idPelanggan) {
+async function apiUpdatePelanggan(id, data) {
     return fetchWithJSONP(SCRIPT_URL, {
-        action: 'getMeterTerakhir',
-        id_pelanggan: idPelanggan
+        action: 'updatePelanggan',
+        id_pelanggan: id,
+        ...data,
+        token: localStorage.getItem('token') || ''
     });
 }
 
 /**
- * API untuk mendapatkan pengaturan sistem
- * @returns {Promise} - Object pengaturan
+ * API untuk menghapus pelanggan
+ * @param {string} id - ID pelanggan
+ * @returns {Promise} - Response
  */
-async function apiGetPengaturan() {
+async function apiDeletePelanggan(id) {
     return fetchWithJSONP(SCRIPT_URL, {
-        action: 'getPengaturan'
+        action: 'deletePelanggan',
+        id_pelanggan: id,
+        token: localStorage.getItem('token') || ''
     });
 }
 
 /**
- * API untuk update pengaturan sistem
- * @param {object} pengaturanData - Data pengaturan
- * @returns {Promise} - Response status
- */
-async function apiUpdatePengaturan(pengaturanData) {
-    return postWithData(SCRIPT_URL, {
-        action: 'updatePengaturan',
-        ...pengaturanData,
-        token: sessionStorage.getItem('token')
-    });
-}
-
-/**
- * API untuk warga cek tagihan (public endpoint)
- * @param {string} idPelanggan - ID pelanggan
- * @returns {Promise} - Array tagihan pelanggan
- */
-async function apiCekTagihanWarga(idPelanggan) {
-    return fetchWithJSONP(SCRIPT_URL, {
-        action: 'cekTagihanWarga',
-        id_pelanggan: idPelanggan
-    });
-}
-
-/**
- * API untuk search pelanggan berdasarkan nama atau ID
- * @param {string} query - Query pencarian
- * @returns {Promise} - Array pelanggan yang cocok
+ * API untuk mencari pelanggan
+ * @param {string} query - Query pencarian (nama atau ID)
+ * @returns {Promise} - Hasil pencarian
  */
 async function apiSearchPelanggan(query) {
     return fetchWithJSONP(SCRIPT_URL, {
@@ -296,77 +192,166 @@ async function apiSearchPelanggan(query) {
 }
 
 /**
- * API untuk mendapatkan statistik dashboard
- * @param {number} bulan - Bulan
- * @param {number} tahun - Tahun
- * @returns {Promise} - Object statistik
+ * API untuk mendapatkan data tagihan
+ * @param {string} id - ID tagihan (opsional)
+ * @param {string} idPelanggan - ID pelanggan (opsional)
+ * @returns {Promise} - Data tagihan
  */
-async function apiGetStatistik(bulan = null, tahun = null) {
-    const params = {
-        action: 'getStatistik'
-    };
-    
-    if (bulan) params.bulan = bulan;
-    if (tahun) params.tahun = tahun;
+async function apiGetTagihan(id = null, idPelanggan = null) {
+    const params = { action: 'getTagihan' };
+    if (id) params.id = id;
+    if (idPelanggan) params.id_pelanggan = idPelanggan;
     
     return fetchWithJSONP(SCRIPT_URL, params);
 }
 
 /**
- * API untuk export data tagihan ke CSV
- * @param {number} bulan - Bulan
- * @param {number} tahun - Tahun
- * @param {string} status - Filter status
- * @returns {Promise} - CSV data
+ * API untuk menambah tagihan baru
+ * @param {object} tagihan - Data tagihan
+ * @returns {Promise} - Response
  */
-async function apiExportCSV(bulan = null, tahun = null, status = null) {
-    const params = {
-        action: 'exportCSV',
-        format: 'csv'
-    };
-    
-    if (bulan) params.bulan = bulan;
-    if (tahun) params.tahun = tahun;
-    if (status) params.status = status;
+async function apiAddTagihan(tagihan) {
+    return fetchWithJSONP(SCRIPT_URL, {
+        action: 'addTagihan',
+        ...tagihan,
+        token: localStorage.getItem('token') || ''
+    });
+}
+
+/**
+ * API untuk mengupdate data tagihan
+ * @param {string} id - ID tagihan
+ * @param {object} data - Data yang akan diupdate
+ * @returns {Promise} - Response
+ */
+async function apiUpdateTagihan(id, data) {
+    return fetchWithJSONP(SCRIPT_URL, {
+        action: 'updateTagihan',
+        id: id,
+        ...data
+    });
+}
+
+/**
+ * API untuk menghapus tagihan
+ * @param {string} id - ID tagihan
+ * @returns {Promise} - Response
+ */
+async function apiDeleteTagihan(id) {
+    return fetchWithJSONP(SCRIPT_URL, {
+        action: 'deleteTagihan',
+        id: id
+    });
+}
+
+/**
+ * API untuk cek tagihan warga
+ * @param {string} idPelanggan - ID pelanggan
+ * @returns {Promise} - Data tagihan warga
+ */
+async function apiCekTagihanWarga(idPelanggan) {
+    return fetchWithJSONP(SCRIPT_URL, {
+        action: 'cekTagihanWarga',
+        id_pelanggan: idPelanggan
+    });
+}
+
+/**
+ * API untuk mendapatkan pengaturan sistem
+ * @returns {Promise} - Data pengaturan
+ */
+async function apiGetPengaturan() {
+    return fetchWithJSONP(SCRIPT_URL, {
+        action: 'getPengaturan'
+    });
+}
+
+/**
+ * API untuk mengupdate pengaturan sistem
+ * @param {object} pengaturan - Data pengaturan
+ * @returns {Promise} - Response
+ */
+async function apiUpdatePengaturan(pengaturan) {
+    return fetchWithJSONP(SCRIPT_URL, {
+        action: 'updatePengaturan',
+        ...pengaturan,
+        token: localStorage.getItem('token') || ''
+    });
+}
+
+/**
+ * API untuk mendapatkan data admin
+ * @returns {Promise} - Data admin
+ */
+async function apiGetAdmin() {
+    return fetchWithJSONP(SCRIPT_URL, {
+        action: 'getAdmin'
+    });
+}
+
+/**
+ * API untuk menambah admin baru
+ * @param {object} admin - Data admin
+ * @returns {Promise} - Response
+ */
+async function apiAddAdmin(admin) {
+    return fetchWithJSONP(SCRIPT_URL, {
+        action: 'addAdmin',
+        ...admin
+    });
+}
+
+/**
+ * API untuk mengupdate data admin
+ * @param {string} username - Username admin
+ * @param {object} data - Data yang akan diupdate
+ * @returns {Promise} - Response
+ */
+async function apiUpdateAdmin(username, data) {
+    return fetchWithJSONP(SCRIPT_URL, {
+        action: 'updateAdmin',
+        username: username,
+        ...data
+    });
+}
+
+/**
+ * API untuk menghapus admin
+ * @param {string} username - Username admin
+ * @returns {Promise} - Response
+ */
+async function apiDeleteAdmin(username) {
+    return fetchWithJSONP(SCRIPT_URL, {
+        action: 'deleteAdmin',
+        username: username
+    });
+}
+
+/**
+ * API untuk mendapatkan laporan statistik
+ * @param {string} periode - Periode laporan (bulan, tahun)
+ * @returns {Promise} - Data statistik
+ */
+async function apiGetLaporan(periode = null) {
+    const params = { action: 'getLaporan' };
+    if (periode) params.periode = periode;
     
     return fetchWithJSONP(SCRIPT_URL, params);
 }
 
-// ===== ERROR HANDLING =====
-
 /**
- * Handle API error secara konsisten
- * @param {Error} error - Error object
- * @param {string} context - Context where error occurred
+ * API untuk export data
+ * @param {string} type - Tipe data (pelanggan, tagihan, laporan)
+ * @param {object} filter - Filter data
+ * @returns {Promise} - Data export
  */
-function handleApiError(error, context = 'API Request') {
-    console.error(`Error in ${context}:`, error);
-    
-    let message = 'Terjadi kesalahan yang tidak diketahui';
-    
-    if (error.message.includes('timeout')) {
-        message = 'Koneksi timeout. Periksa koneksi internet Anda.';
-    } else if (error.message.includes('Failed to load script')) {
-        message = 'Gagal menghubungi server. Pastikan URL Apps Script benar.';
-    } else if (error.message.includes('CORS failed')) {
-        message = 'Masalah koneksi CORS. Menggunakan fallback JSONP...';
-    } else if (error.message.includes('network')) {
-        message = 'Masalah koneksi jaringan. Periksa internet Anda.';
-    } else {
-        message = error.message || message;
-    }
-    
-    // Tampilkan toast error jika fungsi tersedia
-    if (typeof showToast === 'function') {
-        showToast(message, 'error');
-    } else {
-        alert(message);
-    }
-    
-    return message;
+async function apiExportData(type, filter = {}) {
+    return fetchWithJSONP(SCRIPT_URL, {
+        action: 'exportData',
+        type: type,
+        ...filter
+    });
 }
-
-// ===== UTILITY FUNCTIONS =====
 
 /**
  * Cek koneksi API
@@ -409,12 +394,3 @@ async function retryApiRequest(apiFunction, maxRetries = 3, delay = 1000) {
     
     throw lastError;
 }
-
-// Export untuk digunakan di module lain (jika menggunakan ES6 modules)
-// export {
-//     fetchWithJSONP,
-//     apiLogin,
-//     apiGetPelanggan,
-//     apiAddPelanggan,
-//     // ... fungsi lainnya
-// };

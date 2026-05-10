@@ -3,191 +3,181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rekap Tagihan - Air Bersih Sumber Agung</title>
+    <title>Rekap & Laporan - Air Bersih Sumber Agung</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <div class="logo-small">💧</div>
-            <div class="sidebar-title">
-                <span class="title-main">Sumber Agung</span>
-                <span class="title-sub">Admin Panel</span>
+            <div class="sidebar-logo">
+                <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg></div>
+                <div>
+                    <div style="font-weight: 700;">Sumber Agung</div>
+                    <div style="font-size: var(--text-xs); opacity: 0.7;">Admin Panel</div>
+                </div>
             </div>
         </div>
-
         <nav class="sidebar-nav">
-            <a href="dashboard.html" class="nav-item">
-                <span class="nav-icon">🏠</span>
-                <span class="nav-text">Dashboard</span>
-            </a>
-            <a href="pelanggan.html" class="nav-item">
-                <span class="nav-icon">👥</span>
-                <span class="nav-text">Pelanggan</span>
-            </a>
-            <a href="tagihan.html" class="nav-item">
-                <span class="nav-icon">📋</span>
-                <span class="nav-text">Input Tagihan</span>
-            </a>
-            <a href="rekap.html" class="nav-item active">
-                <span class="nav-icon">📊</span>
-                <span class="nav-text">Rekap</span>
-            </a>
-            <a href="pengaturan.html" class="nav-item">
-                <span class="nav-icon">⚙️</span>
-                <span class="nav-text">Pengaturan</span>
-            </a>
-            <a href="#" class="nav-item" id="logoutBtn">
-                <span class="nav-icon">🚪</span>
-                <span class="nav-text">Logout</span>
-            </a>
+            <a href="dashboard.html" class="nav-item"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></span>Dashboard</a>
+            <a href="pelanggan.html" class="nav-item"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>Pelanggan</a>
+            <a href="tagihan.html" class="nav-item"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></span>Input Tagihan</a>
+            <a href="rekap.html" class="nav-item active"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>Rekap & Laporan</a>
+            <a href="pengaturan.html" class="nav-item"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span>Pengaturan</a>
+            <a href="#" class="nav-item" id="logoutBtn" style="margin-top: var(--space-6);"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg></span>Logout</a>
         </nav>
-
-        <div class="sidebar-footer">
-            <div class="petugas-info">
-                <span class="petugas-nama" id="petugasNama">Petugas</span>
-            </div>
-        </div>
-    </div>
+    </aside>
 
     <div class="main-content" id="mainContent">
-        <header class="top-header">
-            <button class="hamburger" id="hamburgerBtn">☰</button>
-            <h1>Rekap & Status Pembayaran</h1>
-            <div class="header-date" id="headerDate"></div>
+        <header class="header">
+            <div class="header-left">
+                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+                <div>
+                    <h1 style="font-size: var(--text-xl); font-weight: 700; color: var(--gray-900); margin: 0;">Rekap & Laporan</h1>
+                    <p style="font-size: var(--text-sm); color: var(--gray-500); margin: 0;">Pantau status pembayaran dan rekap tagihan</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div>
+                        <div style="font-weight: 600; font-size: var(--text-sm);" id="petugasNama">Petugas</div>
+                        <div style="font-size: var(--text-xs); color: var(--gray-500);">Administrator</div>
+                    </div>
+                </div>
+            </div>
         </header>
 
-        <div class="content-wrapper">
-            <!-- Filter Section -->
-            <div class="card mb-2">
+        <div class="page-content">
+            <!-- Filters -->
+            <div class="card mb-6">
+                <div class="card-header">
+                    <h3 class="flex items-center gap-2" style="margin: 0;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-600)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                        Filter Data
+                    </h3>
+                </div>
                 <div class="card-body">
-                    <div class="filter-section">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="filterBulan">Bulan</label>
-                                <select id="filterBulan" class="form-control">
-                                    <option value="">Semua Bulan</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="filterTahun">Tahun</label>
-                                <select id="filterTahun" class="form-control">
-                                    <option value="">Semua Tahun</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="filterStatus">Status</label>
-                                <select id="filterStatus" class="form-control">
-                                    <option value="">Semua Status</option>
-                                    <option value="Lunas">Lunas</option>
-                                    <option value="Belum">Belum Lunas</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="searchPelanggan">Cari Pelanggan</label>
-                                <input type="text" id="searchPelanggan" class="form-control" placeholder="Nama atau ID pelanggan...">
-                            </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="form-group">
+                            <label for="filterBulan" class="form-label">Bulan</label>
+                            <select id="filterBulan" class="form-control"><option value="">Semua Bulan</option></select>
                         </div>
-                        <div class="filter-actions">
-                            <button class="btn btn-primary" id="btnFilter">
-                                <span>🔍</span>
-                                <span>Filter</span>
-                            </button>
-                            <button class="btn btn-secondary" id="btnReset">
-                                <span>🔄</span>
-                                <span>Reset</span>
-                            </button>
-                            <button class="btn btn-success" id="btnExportCSV" data-table="#tabelRekap" data-filename="rekap-tagihan.csv">
-                                <span>📥</span>
-                                <span>Export CSV</span>
-                            </button>
-                            <button class="btn btn-info" id="btnPrint">
-                                <span>🖨️</span>
-                                <span>Cetak</span>
-                            </button>
+                        <div class="form-group">
+                            <label for="filterTahun" class="form-label">Tahun</label>
+                            <select id="filterTahun" class="form-control"><option value="">Semua Tahun</option></select>
                         </div>
+                        <div class="form-group">
+                            <label for="filterStatus" class="form-label">Status</label>
+                            <select id="filterStatus" class="form-control">
+                                <option value="">Semua Status</option>
+                                <option value="Lunas">Lunas</option>
+                                <option value="Belum">Belum Lunas</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="searchPelanggan" class="form-label">Cari Pelanggan</label>
+                            <input type="text" id="searchPelanggan" class="form-control" placeholder="Nama atau ID...">
+                        </div>
+                    </div>
+                    <div class="flex gap-2" style="flex-wrap: wrap;">
+                        <button class="btn btn-primary" id="btnFilter">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                            Filter
+                        </button>
+                        <button class="btn btn-secondary" id="btnReset">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                            Reset
+                        </button>
+                        <button class="btn btn-success" id="btnExportCSV">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            Export CSV
+                        </button>
+                        <button class="btn btn-outline" id="btnPrint">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                            Cetak
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Summary Cards -->
-            <div class="stats-grid mb-2">
+            <!-- Stats -->
+            <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-icon">📋</div>
-                    <div class="stat-info">
-                        <span class="stat-value" id="totalTagihan">0</span>
-                        <span class="stat-label">Total Tagihan</span>
-                    </div>
-                </div>
-                <div class="stat-card stat-success">
-                    <div class="stat-icon">✅</div>
-                    <div class="stat-info">
-                        <span class="stat-value" id="totalLunas">0</span>
-                        <span class="stat-label">Sudah Lunas</span>
-                    </div>
-                </div>
-                <div class="stat-card stat-warning">
-                    <div class="stat-icon">⏳</div>
-                    <div class="stat-info">
-                        <span class="stat-value" id="totalBelum">0</span>
-                        <span class="stat-label">Belum Lunas</span>
-                    </div>
+                    <div class="stat-icon primary"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-600)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
+                    <div class="stat-value" id="totalTagihan">0</div>
+                    <div class="stat-label">Total Tagihan</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">💰</div>
-                    <div class="stat-info">
-                        <span class="stat-value" id="totalNominal">Rp 0</span>
-                        <span class="stat-label">Total Nominal</span>
-                    </div>
+                    <div class="stat-icon success"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+                    <div class="stat-value" id="totalLunas">0</div>
+                    <div class="stat-label">Sudah Lunas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon warning"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+                    <div class="stat-value" id="totalBelum">0</div>
+                    <div class="stat-label">Belum Lunas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon primary"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-600)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+                    <div class="stat-value" id="totalNominal" style="font-size: var(--text-xl);">Rp 0</div>
+                    <div class="stat-label">Total Nominal</div>
                 </div>
             </div>
 
-            <!-- Tabel Rekap -->
+            <!-- Table Rekap -->
             <div class="card">
                 <div class="card-header">
-                    <h2>📊 Tabel Rekap Tagihan</h2>
-                    <div class="table-info text-secondary" id="tableInfo"></div>
+                    <div class="flex items-center justify-between" style="flex-wrap: wrap; gap: var(--space-2);">
+                        <h3 class="flex items-center gap-2" style="margin: 0;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-600)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            Tabel Rekap Tagihan
+                        </h3>
+                        <span class="text-sm text-gray-500" id="tableInfo"></span>
+                    </div>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="data-table searchable-table" id="tabelRekap">
+                        <table class="table data-table" id="tabelRekap">
                             <thead>
                                 <tr>
-                                    <th data-sortable>No</th>
-                                    <th data-sortable>ID Pelanggan</th>
-                                    <th data-sortable>Nama</th>
-                                    <th data-sortable>Periode</th>
-                                    <th data-sortable>Pemakaian (m³)</th>
-                                    <th data-sortable>Biaya Air</th>
-                                    <th data-sortable>Abonemen</th>
-                                    <th data-sortable>Total</th>
-                                    <th data-sortable>Status</th>
-                                    <th data-sortable>Tanggal Bayar</th>
-                                    <th data-sortable>Petugas</th>
+                                    <th>No</th>
+                                    <th>ID</th>
+                                    <th>Nama</th>
+                                    <th>Periode</th>
+                                    <th>Pemakaian</th>
+                                    <th>Biaya Air</th>
+                                    <th>Abonemen</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Tgl Bayar</th>
+                                    <th>Petugas</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="tabelRekapBody">
-                                <tr>
-                                    <td colspan="12" class="text-center">Memuat data...</td>
-                                </tr>
+                                <tr><td colspan="12" class="text-center" style="padding: var(--space-8);">
+                                    <div class="spinner" style="margin: 0 auto var(--space-3);"></div>
+                                    <span class="text-gray-500">Memuat data...</span>
+                                </td></tr>
                             </tbody>
                         </table>
                     </div>
-                    
-                    <!-- Summary Total -->
-                    <div class="table-summary" id="tableSummary" style="display: none;">
-                        <div class="summary-row">
-                            <span><strong>Total Semua Tagihan:</strong></span>
-                            <span id="summaryTotal" class="text-right"><strong>Rp 0</strong></span>
+
+                    <!-- Summary -->
+                    <div id="tableSummary" style="display: none; margin-top: var(--space-6); padding: var(--space-4); background: var(--gray-50); border-radius: var(--radius-lg); border: 1px solid var(--gray-200);">
+                        <div class="flex items-center justify-between" style="padding: var(--space-2) 0; border-bottom: 1px solid var(--gray-200);">
+                            <strong>Total Semua Tagihan:</strong>
+                            <strong id="summaryTotal">Rp 0</strong>
                         </div>
-                        <div class="summary-row">
-                            <span><strong>Total Sudah Lunas:</strong></span>
-                            <span id="summaryLunas" class="text-right text-success">Rp 0</span>
+                        <div class="flex items-center justify-between" style="padding: var(--space-2) 0; border-bottom: 1px solid var(--gray-200);">
+                            <span>Total Sudah Lunas:</span>
+                            <span class="text-success font-semibold" id="summaryLunas">Rp 0</span>
                         </div>
-                        <div class="summary-row">
-                            <span><strong>Total Belum Lunas:</strong></span>
-                            <span id="summaryBelum" class="text-right text-warning">Rp 0</span>
+                        <div class="flex items-center justify-between" style="padding: var(--space-2) 0;">
+                            <span>Total Belum Lunas:</span>
+                            <span class="text-warning font-semibold" id="summaryBelum">Rp 0</span>
                         </div>
                     </div>
                 </div>
@@ -195,576 +185,302 @@
         </div>
     </div>
 
-    <!-- Modal Cetak Struk -->
+    <!-- Modal Struk -->
     <div class="modal" id="modalStruk">
-        <div class="modal-content modal-large">
+        <div class="modal-content" style="max-width: 600px;">
             <div class="modal-header">
-                <h3 class="modal-title">🧾 Cetak Struk Pembayaran</h3>
-                <button class="modal-close" onclick="tutupModalStruk()">&times;</button>
+                <h3 class="modal-title flex items-center gap-2">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    Cetak Struk Pembayaran
+                </h3>
+                <button class="modal-close" onclick="tutupModalStruk()" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body">
-                <div id="strukContent" class="struk-print">
-                    <!-- Struk content akan di-generate dynamically -->
-                </div>
+                <div id="strukContent" class="struk-print"></div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" onclick="tutupModalStruk()">Tutup</button>
                 <button type="button" class="btn btn-primary" onclick="printStruk()">
-                    <span>🖨️</span>
-                    <span>Cetak Struk</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    Cetak
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div class="toast" id="toast">
-        <span class="toast-message" id="toastMessage"></span>
-    </div>
+    <div class="toast" id="toast"><span class="toast-message" id="toastMessage"></span></div>
 
     <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/print.js"></script>
     <script>
-        // Cek autentikasi
-        if (!checkAuth()) {
+        if (!localStorage.getItem('token') || !localStorage.getItem('nama_petugas')) {
             window.location.href = 'login.html';
         }
 
-        // Global variables
         let dataTagihan = [];
         let filteredData = [];
 
-        // Initialize
         document.addEventListener('DOMContentLoaded', function() {
-            document.getElementById('petugasNama').textContent = sessionStorage.getItem('nama_petugas') || 'Petugas';
-            document.getElementById('headerDate').textContent = formatTanggalIndonesia(new Date());
-            
-            initializePage();
+            const petugasNama = localStorage.getItem('nama_petugas') || 'Petugas';
+            document.getElementById('petugasNama').textContent = petugasNama;
+            document.getElementById('userAvatar').textContent = petugasNama.charAt(0).toUpperCase();
+            setupFilterDropdowns();
+            loadDataTagihan();
             setupEventListeners();
         });
 
-        // Initialize page
-        async function initializePage() {
-            try {
-                showLoading('Memuat data...');
-                
-                // Setup dropdowns
-                setupFilterDropdowns();
-                
-                // Load data
-                await loadDataTagihan();
-                
-            } catch (error) {
-                console.error('Error initializing page:', error);
-                showToast('Gagal memuat data awal', 'error');
-            } finally {
-                hideLoading();
-            }
-        }
-
-        // Setup event listeners
         function setupEventListeners() {
-            // Filter buttons
             document.getElementById('btnFilter').addEventListener('click', applyFilters);
             document.getElementById('btnReset').addEventListener('click', resetFilters);
-            
-            // Search
-            document.getElementById('searchPelanggan').addEventListener('input', debounce(function(e) {
-                searchTagihan(e.target.value);
-            }, 300));
-            
-            // Export & Print
-            document.getElementById('btnExportCSV').addEventListener('click', function() {
-                exportTableToCSV('#tabelRekap', 'rekap-tagihan.csv');
-            });
-            
+            document.getElementById('searchPelanggan').addEventListener('input', debounce(function(e) { searchTagihan(e.target.value); }, 300));
+            document.getElementById('btnExportCSV').addEventListener('click', function() { exportTableToCSV('#tabelRekap', 'rekap-tagihan.csv'); });
             document.getElementById('btnPrint').addEventListener('click', function() {
-                printElement('#tabelRekap');
+                if (!filteredData || filteredData.length === 0) {
+                    showToast('Tidak ada data untuk dicetak', 'warning');
+                    return;
+                }
+                const filter = {
+                    bulan: document.getElementById('filterBulan').value,
+                    tahun: document.getElementById('filterTahun').value,
+                    status: document.getElementById('filterStatus').value
+                };
+                printRekapTagihan(filteredData, filter);
             });
-            
-            // Logout
             document.getElementById('logoutBtn').addEventListener('click', function(e) {
                 e.preventDefault();
-                logout();
+                if (confirm('Yakin ingin logout?')) { ['token','nama_petugas','level','username','login_time','session_expiry'].forEach(k => localStorage.removeItem(k)); window.location.href = 'login.html'; }
             });
-            
-            // Mobile menu
             document.getElementById('hamburgerBtn').addEventListener('click', function() {
-                document.getElementById('sidebar').classList.toggle('open');
+                document.getElementById('sidebar').classList.toggle('collapsed');
+                document.getElementById('mainContent').classList.toggle('expanded');
             });
-            
-            // Modal close on backdrop click
-            document.getElementById('modalStruk').addEventListener('click', function(e) {
-                if (e.target === this) {
-                    tutupModalStruk();
-                }
-            });
+            document.getElementById('modalStruk').addEventListener('click', function(e) { if (e.target === this) tutupModalStruk(); });
         }
 
-        // Setup filter dropdowns
         function setupFilterDropdowns() {
             const bulanSelect = document.getElementById('filterBulan');
             const tahunSelect = document.getElementById('filterTahun');
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             const currentYear = new Date().getFullYear();
-            
-            // Setup bulan
-            const months = [
-                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-            ];
-            
             bulanSelect.innerHTML = '<option value="">Semua Bulan</option>';
-            months.forEach((month, index) => {
-                const option = document.createElement('option');
-                option.value = index + 1;
-                option.textContent = month;
-                bulanSelect.appendChild(option);
-            });
-            
-            // Setup tahun (5 tahun ke belakang)
+            months.forEach((m, i) => bulanSelect.innerHTML += `<option value="${i+1}">${m}</option>`);
             tahunSelect.innerHTML = '<option value="">Semua Tahun</option>';
-            for (let year = currentYear - 5; year <= currentYear; year++) {
-                const option = document.createElement('option');
-                option.value = year;
-                option.textContent = year;
-                tahunSelect.appendChild(option);
-            }
-            
-            // Set default ke bulan dan tahun sekarang
-            const now = new Date();
-            bulanSelect.value = now.getMonth() + 1;
-            tahunSelect.value = now.getFullYear();
+            for (let y = currentYear - 5; y <= currentYear; y++) tahunSelect.innerHTML += `<option value="${y}">${y}</option>`;
+            bulanSelect.value = new Date().getMonth() + 1;
+            tahunSelect.value = currentYear;
         }
 
-        // Load data tagihan
         async function loadDataTagihan() {
             try {
                 const bulan = document.getElementById('filterBulan').value;
                 const tahun = document.getElementById('filterTahun').value;
                 const status = document.getElementById('filterStatus').value;
-                
-                let params = {};
+                const params = { action: 'getTagihan' };
                 if (bulan) params.bulan = parseInt(bulan);
                 if (tahun) params.tahun = parseInt(tahun);
                 if (status) params.status = status;
-                
-                const response = await fetchWithJSONP(SCRIPT_URL, {
-                    action: 'getTagihan',
-                    ...params
-                });
-                
+                const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 10000));
+                const response = await Promise.race([fetchWithJSONP(SCRIPT_URL, params), timeoutPromise]);
                 dataTagihan = response || [];
                 filteredData = [...dataTagihan];
-                
                 tampilkanTabel(filteredData);
                 updateSummary(filteredData);
                 updateTableInfo(filteredData.length);
-                
             } catch (error) {
-                console.error('Error loading tagihan:', error);
-                document.getElementById('tabelRekapBody').innerHTML = 
-                    '<tr><td colspan="12" class="text-center text-danger">Gagal memuat data</td></tr>';
+                console.error('Error:', error);
+                document.getElementById('tabelRekapBody').innerHTML =
+                    '<tr><td colspan="12" class="text-center" style="padding: var(--space-8);"><span class="text-gray-500">Gagal memuat data</span></td></tr>';
             }
         }
 
-        // Apply filters
         function applyFilters() {
             const bulan = document.getElementById('filterBulan').value;
             const tahun = document.getElementById('filterTahun').value;
             const status = document.getElementById('filterStatus').value;
-            
             filteredData = dataTagihan.filter(t => {
                 if (bulan && t.bulan != bulan) return false;
                 if (tahun && t.tahun != tahun) return false;
                 if (status && t.status !== status) return false;
                 return true;
             });
-            
             tampilkanTabel(filteredData);
             updateSummary(filteredData);
             updateTableInfo(filteredData.length);
         }
 
-        // Reset filters
         function resetFilters() {
             document.getElementById('filterBulan').value = '';
             document.getElementById('filterTahun').value = '';
             document.getElementById('filterStatus').value = '';
             document.getElementById('searchPelanggan').value = '';
-            
             filteredData = [...dataTagihan];
             tampilkanTabel(filteredData);
             updateSummary(filteredData);
             updateTableInfo(filteredData.length);
         }
 
-        // Search tagihan
         function searchTagihan(query) {
             if (!query) {
                 filteredData = [...dataTagihan];
             } else {
-                const lowerQuery = query.toLowerCase();
-                filteredData = dataTagihan.filter(t => 
-                    t.id_pelanggan.toLowerCase().includes(lowerQuery) ||
-                    t.nama_pelanggan.toLowerCase().includes(lowerQuery)
+                const q = query.toLowerCase();
+                filteredData = dataTagihan.filter(t =>
+                    (t.id_pelanggan || '').toLowerCase().includes(q) ||
+                    (t.nama_pelanggan || '').toLowerCase().includes(q)
                 );
             }
-            
             tampilkanTabel(filteredData);
             updateSummary(filteredData);
             updateTableInfo(filteredData.length);
         }
 
-        // Tampilkan tabel
         function tampilkanTabel(tagihan) {
             const tbody = document.getElementById('tabelRekapBody');
-            
             if (tagihan.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="12" class="text-center">Tidak ada data tagihan</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="12" class="text-center" style="padding: var(--space-8);"><span class="text-gray-500">Tidak ada data tagihan</span></td></tr>';
                 document.getElementById('tableSummary').style.display = 'none';
                 return;
             }
-            
-            // Sort by periode terbaru
-            tagihan.sort((a, b) => {
-                if (b.tahun !== a.tahun) return b.tahun - a.tahun;
-                return b.bulan - a.bulan;
-            });
-            
+            tagihan.sort((a, b) => (b.tahun !== a.tahun) ? b.tahun - a.tahun : b.bulan - a.bulan);
             tbody.innerHTML = tagihan.map((t, index) => `
                 <tr>
                     <td class="text-center">${index + 1}</td>
-                    <td><strong>${t.id_pelanggan}</strong></td>
-                    <td>${t.nama_pelanggan}</td>
+                    <td><strong class="font-mono">${t.id_pelanggan}</strong></td>
+                    <td class="font-semibold">${t.nama_pelanggan || '-'}</td>
                     <td class="text-center">${getNamaBulan(parseInt(t.bulan))} ${t.tahun}</td>
-                    <td class="text-right">${t.pemakaian}</td>
+                    <td class="text-right">${t.pemakaian} m³</td>
                     <td class="text-right">${formatRupiah(t.biaya_air)}</td>
                     <td class="text-right">${formatRupiah(t.biaya_abonemen)}</td>
-                    <td class="text-right"><strong>${formatRupiah(t.total)}</strong></td>
+                    <td class="text-right font-semibold">${formatRupiah(t.total)}</td>
+                    <td class="text-center"><span class="badge ${t.status === 'Lunas' ? 'badge-success' : 'badge-warning'}">${t.status || 'Belum'}</span></td>
+                    <td class="text-center text-sm">${t.tanggal_bayar ? formatTanggalIndonesia(t.tanggal_bayar) : '-'}</td>
+                    <td class="text-center text-sm">${t.dicatat_oleh || '-'}</td>
                     <td class="text-center">
-                        <span class="badge ${t.status === 'Lunas' ? 'badge-success' : 'badge-warning'}">
-                            ${t.status || 'Belum'}
-                        </span>
-                    </td>
-                    <td class="text-center">${t.tanggal_bayar || '-'}</td>
-                    <td class="text-center">${t.dicatat_oleh || '-'}</td>
-                    <td class="text-center">
-                        ${t.status !== 'Lunas' ? 
-                            `<button class="btn btn-sm btn-success" onclick="markLunas('${t.id_tagihan}')" title="Tandai Lunas">
-                                ✅ Lunas
-                            </button>` : 
-                            `<button class="btn btn-sm btn-info" onclick="cetakStruk('${t.id_tagihan}')" title="Cetak Struk">
-                                🧾 Struk
-                            </button>`
+                        ${t.status !== 'Lunas' ?
+                            `<button class="btn btn-sm btn-success" onclick="markLunas('${t.id_tagihan}')" title="Tandai Lunas">Lunas</button>` :
+                            `<button class="btn btn-sm btn-outline" onclick="cetakStruk('${t.id_tagihan}')" title="Cetak Struk">Struk</button>`
                         }
                     </td>
                 </tr>
             `).join('');
-            
             document.getElementById('tableSummary').style.display = 'block';
         }
 
-        // Update summary cards
         function updateSummary(tagihan) {
             const total = tagihan.length;
             const lunas = tagihan.filter(t => t.status === 'Lunas').length;
             const belum = total - lunas;
-            
-            const totalNominal = tagihan.reduce((sum, t) => sum + parseFloat(t.total || 0), 0);
-            const totalLunasNominal = tagihan.filter(t => t.status === 'Lunas').reduce((sum, t) => sum + parseFloat(t.total || 0), 0);
-            const totalBelumNominal = totalNominal - totalLunasNominal;
-            
+            const totalNominal = tagihan.reduce((s, t) => s + parseFloat(t.total || 0), 0);
+            const totalLunasNominal = tagihan.filter(t => t.status === 'Lunas').reduce((s, t) => s + parseFloat(t.total || 0), 0);
             document.getElementById('totalTagihan').textContent = total;
             document.getElementById('totalLunas').textContent = lunas;
             document.getElementById('totalBelum').textContent = belum;
             document.getElementById('totalNominal').textContent = formatRupiah(totalNominal);
-            
-            // Update table summary
-            document.getElementById('summaryTotal').innerHTML = `<strong>${formatRupiah(totalNominal)}</strong>`;
-            document.getElementById('summaryLunas').innerHTML = formatRupiah(totalLunasNominal);
-            document.getElementById('summaryBelum').innerHTML = formatRupiah(totalBelumNominal);
+            document.getElementById('summaryTotal').textContent = formatRupiah(totalNominal);
+            document.getElementById('summaryLunas').textContent = formatRupiah(totalLunasNominal);
+            document.getElementById('summaryBelum').textContent = formatRupiah(totalNominal - totalLunasNominal);
         }
 
-        // Update table info
         function updateTableInfo(count) {
-            const info = document.getElementById('tableInfo');
             const total = dataTagihan.length;
-            
-            if (count === total) {
-                info.textContent = `Menampilkan semua ${total} data`;
-            } else {
-                info.textContent = `Menampilkan ${count} dari ${total} data`;
-            }
+            document.getElementById('tableInfo').textContent = count === total ? `Menampilkan semua ${total} data` : `Menampilkan ${count} dari ${total} data`;
         }
 
-        // Mark tagihan lunas
         async function markLunas(idTagihan) {
-            const tagihan = dataTagihan.find(t => t.id_tagihan === idTagihan);
-            if (!tagihan) return;
-            
-            const confirmMessage = `Tandai tagihan ${tagihan.nama_pelanggan} periode ${getNamaBulan(parseInt(tagihan.bulan))} ${tagihan.tahun} sebagai lunas?`;
-            
-            if (!await showConfirm(confirmMessage)) return;
-            
+            const t = dataTagihan.find(x => x.id_tagihan === idTagihan);
+            if (!t) return;
+            if (!confirm(`Tandai tagihan ${t.nama_pelanggan} periode ${getNamaBulan(parseInt(t.bulan))} ${t.tahun} sebagai lunas?`)) return;
             try {
-                const response = await apiUpdateStatusBayar(idTagihan, 'Lunas', formatTanggalISO(new Date()));
-                
+                let response;
+                try {
+                    response = await fetchWithJSONP(SCRIPT_URL, {
+                        action: 'updateStatusBayar',
+                        id_tagihan: idTagihan,
+                        status: 'Lunas',
+                        tanggal_bayar: formatTanggalISO(new Date()),
+                        token: localStorage.getItem('token')
+                    });
+                } catch (apiError) {
+                    // Workaround: verifikasi via reload
+                    await loadDataTagihan();
+                    const updated = dataTagihan.find(x => x.id_tagihan === idTagihan);
+                    if (updated && updated.status === 'Lunas') {
+                        response = { success: true };
+                    } else {
+                        throw apiError;
+                    }
+                }
                 if (response.success) {
                     showToast('Tagihan ditandai lunas!', 'success');
-                    await loadDataTagihan();
+                    loadDataTagihan();
                 } else {
-                    showToast(response.message || 'Gagal mengupdate status', 'error');
+                    showToast(response.message || 'Gagal mengupdate', 'error');
                 }
             } catch (error) {
-                console.error('Error marking lunas:', error);
                 showToast('Terjadi kesalahan', 'error');
             }
         }
 
-        // Cetak struk
+        let currentStrukTagihan = null;
         function cetakStruk(idTagihan) {
-            const tagihan = dataTagihan.find(t => t.id_tagihan === idTagihan);
-            if (!tagihan) return;
-            
-            const strukContent = generateStruk(tagihan);
-            document.getElementById('strukContent').innerHTML = strukContent;
+            const t = dataTagihan.find(x => x.id_tagihan === idTagihan);
+            if (!t) return;
+            currentStrukTagihan = t;
+            document.getElementById('strukContent').innerHTML = generateStruk(t);
             document.getElementById('modalStruk').classList.add('show');
         }
 
-        // Generate struk HTML
-        function generateStruk(tagihan) {
-            const periode = `${getNamaBulan(parseInt(tagihan.bulan))} ${tagihan.tahun}`;
-            const statusClass = tagihan.status === 'Lunas' ? 'text-success' : 'text-warning';
-            const statusText = tagihan.status === 'Lunas' ? 'LUNAS' : 'BELUM LUNAS';
-            
+        function generateStruk(t) {
+            const periode = `${getNamaBulan(parseInt(t.bulan))} ${t.tahun}`;
+            const statusText = t.status === 'Lunas' ? 'LUNAS' : 'BELUM LUNAS';
             return `
-                <div class="struk-header">
-                    <h2>💧 AIR BERSIH SUMBER AGUNG</h2>
-                    <p>Jl. Contoh No. 123, RT 001/RW 002<br>Desa Example, Kec. Sample, Kab. Contoh</p>
-                    <hr>
+                <div style="text-align: center; margin-bottom: var(--space-4);">
+                    <h3 style="margin: 0; color: var(--primary-700);">AIR BERSIH SUMBER AGUNG</h3>
+                    <p style="font-size: var(--text-xs); color: var(--gray-500); margin-top: var(--space-1);">Jl. Contoh No. 123, RT 001/RW 002</p>
                 </div>
-                
-                <div class="struk-body">
-                    <div class="info-row">
-                        <span>ID Pelanggan:</span>
-                        <span><strong>${tagihan.id_pelanggan}</strong></span>
-                    </div>
-                    <div class="info-row">
-                        <span>Nama:</span>
-                        <span><strong>${tagihan.nama_pelanggan}</strong></span>
-                    </div>
-                    <div class="info-row">
-                        <span>Periode:</span>
-                        <span><strong>${periode}</strong></span>
-                    </div>
-                    <div class="info-row">
-                        <span>Status:</span>
-                        <span class="${statusClass}"><strong>${statusText}</strong></span>
-                    </div>
-                    ${tagihan.tanggal_bayar ? `
-                        <div class="info-row">
-                            <span>Tanggal Bayar:</span>
-                            <span>${formatTanggalIndonesia(tagihan.tanggal_bayar)}</span>
-                        </div>
-                    ` : ''}
-                    <hr>
-                    
-                    <div class="detail-section">
-                        <h4>Rincian Pemakaian</h4>
-                        <div class="info-row">
-                            <span>Meter Bulan Lalu:</span>
-                            <span>${tagihan.meter_lalu} m³</span>
-                        </div>
-                        <div class="info-row">
-                            <span>Meter Bulan Ini:</span>
-                            <span>${tagihan.meter_ini} m³</span>
-                        </div>
-                        <div class="info-row">
-                            <span>Pemakaian:</span>
-                            <span><strong>${tagihan.pemakaian} m³</strong></span>
-                        </div>
-                    </div>
-                    
-                    <hr>
-                    
-                    <div class="rincian-section">
-                        <h4>Rincian Biaya</h4>
-                        <div class="info-row">
-                            <span>Biaya Air (${tagihan.pemakaian} m³ × Rp ${formatRupiah(tagihan.biaya_air / tagihan.pemakaian, false)}):</span>
-                            <span>${formatRupiah(tagihan.biaya_air)}</span>
-                        </div>
-                        <div class="info-row">
-                            <span>Biaya Abonemen:</span>
-                            <span>${formatRupiah(tagihan.biaya_abonemen)}</span>
-                        </div>
-                        <div class="info-row total-row">
-                            <span><strong>TOTAL BAYAR:</strong></span>
-                            <span><strong>${formatRupiah(tagihan.total)}</strong></span>
-                        </div>
-                    </div>
+                <hr>
+                <div style="margin: var(--space-3) 0;">
+                    <div class="flex justify-between" style="margin: var(--space-1) 0;"><span>ID Pelanggan:</span><strong>${t.id_pelanggan}</strong></div>
+                    <div class="flex justify-between" style="margin: var(--space-1) 0;"><span>Nama:</span><strong>${t.nama_pelanggan}</strong></div>
+                    <div class="flex justify-between" style="margin: var(--space-1) 0;"><span>Periode:</span><strong>${periode}</strong></div>
+                    <div class="flex justify-between" style="margin: var(--space-1) 0;"><span>Status:</span><strong class="${t.status === 'Lunas' ? 'text-success' : 'text-warning'}">${statusText}</strong></div>
+                    ${t.tanggal_bayar ? `<div class="flex justify-between" style="margin: var(--space-1) 0;"><span>Tanggal Bayar:</span><span>${formatTanggalIndonesia(t.tanggal_bayar)}</span></div>` : ''}
                 </div>
-                
-                <div class="struk-footer">
-                    <hr>
-                    <p><strong>Petugas:</strong> ${tagihan.dicatat_oleh || '-'}</p>
-                    <p class="terima-kasih">Terima kasih atas pembayaran Anda</p>
-                    <p class="info">Struk ini sah sebagai bukti pembayaran</p>
+                <hr>
+                <div style="margin: var(--space-3) 0;">
+                    <h4 style="margin: 0 0 var(--space-2) 0; color: var(--primary-700);">Rincian Pemakaian</h4>
+                    <div class="flex justify-between" style="margin: var(--space-1) 0;"><span>Meter Bulan Lalu:</span><span>${t.meter_lalu} m³</span></div>
+                    <div class="flex justify-between" style="margin: var(--space-1) 0;"><span>Meter Bulan Ini:</span><span>${t.meter_ini} m³</span></div>
+                    <div class="flex justify-between" style="margin: var(--space-1) 0;"><span>Pemakaian:</span><strong>${t.pemakaian} m³</strong></div>
+                </div>
+                <hr>
+                <div style="margin: var(--space-3) 0;">
+                    <h4 style="margin: 0 0 var(--space-2) 0; color: var(--primary-700);">Rincian Biaya</h4>
+                    <div class="flex justify-between" style="margin: var(--space-1) 0;"><span>Biaya Air:</span><span>${formatRupiah(t.biaya_air)}</span></div>
+                    <div class="flex justify-between" style="margin: var(--space-1) 0;"><span>Biaya Abonemen:</span><span>${formatRupiah(t.biaya_abonemen)}</span></div>
+                    <div class="flex justify-between" style="margin-top: var(--space-3); padding-top: var(--space-2); border-top: 2px solid var(--gray-300); font-size: var(--text-lg);"><strong>TOTAL BAYAR:</strong><strong>${formatRupiah(t.total)}</strong></div>
+                </div>
+                <hr>
+                <div style="text-align: center; font-size: var(--text-xs); color: var(--gray-500); margin-top: var(--space-3);">
+                    <p style="margin: var(--space-1) 0;"><strong>Petugas:</strong> ${t.dicatat_oleh || '-'}</p>
+                    <p style="margin: var(--space-1) 0; color: var(--primary-700); font-weight: 600;">Terima kasih atas pembayaran Anda</p>
                 </div>
             `;
         }
 
-        // Tutup modal struk
         function tutupModalStruk() {
             document.getElementById('modalStruk').classList.remove('show');
         }
 
-        // Print struk
         function printStruk() {
-            printElement('#strukContent');
+            if (!currentStrukTagihan) {
+                showToast('Tidak ada data struk', 'warning');
+                return;
+            }
+            printStrukPembayaran(currentStrukTagihan);
         }
     </script>
-
-    <style>
-        .filter-section {
-            margin-bottom: 0;
-        }
-        
-        .filter-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-            flex-wrap: wrap;
-        }
-        
-        .table-info {
-            font-size: 0.9rem;
-            margin-top: 5px;
-        }
-        
-        .table-summary {
-            background: var(--secondary-color);
-            padding: 15px;
-            border-radius: var(--border-radius);
-            margin-top: 15px;
-        }
-        
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 5px 0;
-        }
-        
-        .summary-row:first-child {
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
-            margin-bottom: 5px;
-        }
-        
-        .badge {
-            padding: 4px 8px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-        
-        .badge-success {
-            background: rgba(76, 175, 80, 0.1);
-            color: var(--success-color);
-        }
-        
-        .badge-warning {
-            background: rgba(255, 152, 0, 0.1);
-            color: var(--warning-color);
-        }
-        
-        .modal-large {
-            max-width: 600px;
-        }
-        
-        .struk-print {
-            font-family: 'Courier New', monospace;
-            font-size: 14px;
-            line-height: 1.4;
-            padding: 20px;
-            background: white;
-        }
-        
-        .struk-header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        
-        .struk-header h2 {
-            margin: 0 0 10px 0;
-            color: var(--primary-color);
-        }
-        
-        .struk-header p {
-            margin: 0;
-            font-size: 12px;
-            color: var(--text-secondary);
-        }
-        
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            margin: 8px 0;
-        }
-        
-        .detail-section, .rincian-section {
-            margin: 15px 0;
-        }
-        
-        .detail-section h4, .rincian-section h4 {
-            margin: 0 0 10px 0;
-            color: var(--primary-color);
-            font-size: 14px;
-        }
-        
-        .total-row {
-            border-top: 1px solid var(--border-color);
-            padding-top: 10px;
-            margin-top: 10px;
-            font-size: 16px;
-        }
-        
-        .struk-footer {
-            margin-top: 20px;
-            text-align: center;
-            font-size: 12px;
-        }
-        
-        .struk-footer p {
-            margin: 5px 0;
-        }
-        
-        .terima-kasih {
-            font-weight: bold;
-            color: var(--primary-color);
-        }
-        
-        .info {
-            color: var(--text-secondary);
-            font-style: italic;
-        }
-        
-        @media print {
-            .modal-large {
-                max-width: none;
-                width: 100%;
-                margin: 0;
-                box-shadow: none;
-            }
-            
-            .modal-header, .modal-footer {
-                display: none !important;
-            }
-            
-            .struk-print {
-                padding: 10px;
-            }
-        }
-    </style>
 </body>
 </html>
