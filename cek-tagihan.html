@@ -4,318 +4,451 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cek Tagihan - Air Bersih Sumber Agung</title>
+    <meta name="description" content="Cek tagihan air bersih online PDAM Sumber Agung - Mudah, cepat, dan akurat">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
-    <div class="public-container">
-        <!-- Header -->
-        <header class="public-header">
-            <div class="header-content">
-                <div class="logo-section">
-                    <div class="logo">💧</div>
-                    <div class="org-info">
-                        <h1 id="orgNama">Air Bersih Sumber Agung</h1>
-                        <p id="orgAlamat">Jl. Contoh No. 123, Desa Example</p>
-                    </div>
+<body class="public-container">
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="spinner"></div>
+        <p>Memuat halaman...</p>
+    </div>
+
+    <!-- Header -->
+    <header class="public-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                    </svg>
                 </div>
-                <div class="header-actions">
-                    <a href="index.html" class="btn btn-outline">
-                        <span>🏠</span>
-                        <span>Beranda</span>
-                    </a>
-                    <a href="login.html" class="btn btn-primary">
-                        <span>👤</span>
-                        <span>Login Admin</span>
-                    </a>
+                <div class="org-info">
+                    <h1 id="orgNama">Air Bersih Sumber Agung</h1>
+                    <p id="orgAlamat">PDAM Terpercaya untuk Masyarakat</p>
                 </div>
             </div>
-        </header>
+            <div class="header-actions">
+                <a href="index.html" class="btn btn-outline">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    Beranda
+                </a>
+                <a href="login.html" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                        <polyline points="10 17 15 12 10 7"></polyline>
+                        <line x1="15" y1="12" x2="3" y2="12"></line>
+                    </svg>
+                    Login Admin
+                </a>
+            </div>
+        </div>
+    </header>
 
-        <!-- Main Content -->
-        <main class="public-main">
-            <div class="container">
-                <!-- Hero Section -->
-                <section class="hero-section">
-                    <div class="hero-content">
-                        <h2>🧾 Cek Tagihan Air Anda</h2>
-                        <p>Masukkan ID Pelanggan atau Nama untuk melihat riwayat tagihan Anda</p>
-                    </div>
-                </section>
-
-                <!-- Search Section -->
-                <section class="search-section">
+    <!-- Main Content -->
+    <main class="public-main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h2>Cek Tagihan Air Anda</h2>
+                    <p>Masukkan ID Pelanggan atau Nama untuk melihat riwayat tagihan Anda secara lengkap dan akurat</p>
+                    
+                    <!-- Search Card -->
                     <div class="search-card">
                         <form id="searchForm" class="search-form">
-                            <div class="form-group">
-                                <label for="searchInput">Cek Tagihan</label>
-                                <div class="search-input-group">
-                                    <input 
-                                        type="text" 
-                                        id="searchInput" 
-                                        class="form-control search-input" 
-                                        placeholder="Masukkan ID Pelanggan (SA-001) atau Nama"
-                                        required
-                                        autocomplete="off"
-                                    >
-                                    <button type="submit" class="btn btn-primary search-btn">
-                                        <span>🔍</span>
-                                        <span>Cari</span>
-                                    </button>
-                                </div>
-                                <small class="text-secondary">Contoh: SA-001 atau Ahmad Wijaya</small>
+                            <div class="search-input-group">
+                                <input 
+                                    type="text" 
+                                    id="searchInput" 
+                                    class="search-input form-control" 
+                                    placeholder="Masukkan ID Pelanggan atau Nama Lengkap"
+                                    required
+                                    autocomplete="off"
+                                >
+                                <button type="submit" class="search-btn btn btn-primary btn-lg">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <path d="m21 21-4.35-4.35"></path>
+                                    </svg>
+                                    Cek Tagihan
+                                </button>
                             </div>
                         </form>
                     </div>
-                </section>
+                </div>
+            </section>
 
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
                 <!-- Loading State -->
-                <div id="loadingState" class="loading-state" style="display: none;">
-                    <div class="loading-content">
-                        <div class="spinner"></div>
-                        <p>Mencari data pelanggan...</p>
-                    </div>
+                <div class="text-center" id="loadingState">
+                    <div class="spinner" style="margin: 0 auto var(--space-4);"></div>
+                    <p class="text-gray-600">Sedang mencari data pelanggan...</p>
                 </div>
 
                 <!-- Not Found State -->
-                <div id="notFoundState" class="not-found-state" style="display: none;">
-                    <div class="not-found-content">
-                        <div class="not-found-icon">❌</div>
-                        <h3>Data Tidak Ditemukan</h3>
-                        <p>Pelanggan dengan ID atau nama tersebut tidak ditemukan. Silakan periksa kembali input Anda.</p>
-                        <button class="btn btn-primary" onclick="resetSearch()">Cari Lagi</button>
+                <div class="text-center" id="notFoundState" style="display: none;">
+                    <div style="margin-bottom: var(--space-6);">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Data Tidak Ditemukan</h3>
+                    <p class="text-gray-600 mb-6">Maaf, ID Pelanggan atau nama yang Anda masukkan tidak ditemukan dalam sistem kami. Periksa kembali data yang Anda input.</p>
+                    <div class="flex justify-center gap-4">
+                        <button onclick="resetSearch()" class="btn btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="1 4 1 10 7 10"></polyline>
+                                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                            </svg>
+                            Cari Lagi
+                        </button>
+                        <a href="index.html" class="btn btn-secondary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                            Kembali ke Beranda
+                        </a>
                     </div>
                 </div>
 
-                <!-- Results Section -->
-                <section id="resultsSection" class="results-section" style="display: none;">
-                    <!-- Pelanggan Info -->
-                    <div class="pelanggan-info-card">
-                        <div class="info-header">
-                            <h3>👤 Informasi Pelanggan</h3>
-                        </div>
-                        <div class="info-body">
-                            <div class="info-grid">
-                                <div class="info-item">
-                                    <span class="info-label">ID Pelanggan:</span>
-                                    <span class="info-value" id="infoIdPelanggan">-</span>
-                                </div>
-                                <div class="info-item">
-                                    <span class="info-label">Nama:</span>
-                                    <span class="info-value" id="infoNama">-</span>
-                                </div>
-                                <div class="info-item">
-                                    <span class="info-label">Alamat:</span>
-                                    <span class="info-value" id="infoAlamat">-</span>
-                                </div>
-                                <div class="info-item">
-                                    <span class="info-label">RT:</span>
-                                    <span class="info-value" id="infoRT">-</span>
-                                </div>
-                                <div class="info-item">
-                                    <span class="info-label">No Meter:</span>
-                                    <span class="info-value" id="infoNoMeter">-</span>
-                                </div>
-                                <div class="info-item">
-                                    <span class="info-label">No HP:</span>
-                                    <span class="info-value" id="infoNoHP">-</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Riwayat Tagihan -->
-                    <div class="riwayat-card">
-                        <div class="riwayat-header">
-                            <h3>📋 Riwayat Tagihan (6 Bulan Terakhir)</h3>
-                            <button class="btn btn-outline btn-sm" id="btnCetakRiwayat">
-                                <span>🖨️</span>
-                                <span>Cetak</span>
+                <!-- Customer Info Card -->
+                <div class="pelanggan-info-card" id="pelangganInfo" style="display: none;">
+                    <div class="info-header">
+                        <div class="flex items-center justify-between">
+                            <h3 class="flex items-center gap-2">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                Informasi Pelanggan
+                            </h3>
+                            <button onclick="printInfo()" class="btn btn-sm btn-outline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                    <rect x="6" y="14" width="12" height="8"></rect>
+                                </svg>
+                                Cetak
                             </button>
                         </div>
-                        <div class="riwayat-body">
-                            <div class="table-responsive">
-                                <table class="data-table" id="tabelRiwayat">
-                                    <thead>
-                                        <tr>
-                                            <th>Periode</th>
-                                            <th>Pemakaian</th>
-                                            <th>Biaya Air</th>
-                                            <th>Abonemen</th>
-                                            <th>Total</th>
-                                            <th>Status</th>
-                                            <th>Tanggal Bayar</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="tabelRiwayatBody">
-                                        <tr>
-                                            <td colspan="7" class="text-center">Memuat data...</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                    </div>
+                    <div class="info-body">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label flex items-center gap-2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="8.5" cy="7" r="4"></circle>
+                                        <line x1="20" y1="8" x2="20" y2="14"></line>
+                                        <line x1="23" y1="11" x2="17" y2="11"></line>
+                                    </svg>
+                                    ID Pelanggan
+                                </span>
+                                <span class="info-value font-mono" id="infoIdPelanggan">-</span>
                             </div>
-                            
-                            <!-- Summary -->
-                            <div class="riwayat-summary" id="riwayatSummary">
-                                <div class="summary-row">
-                                    <span>Total Tagihan:</span>
-                                    <span id="summaryTotal">Rp 0</span>
-                                </div>
-                                <div class="summary-row">
-                                    <span>Sudah Lunas:</span>
-                                    <span id="summaryLunas" class="text-success">Rp 0</span>
-                                </div>
-                                <div class="summary-row">
-                                    <span>Belum Lunas:</span>
-                                    <span id="summaryBelum" class="text-warning">Rp 0</span>
-                                </div>
+                            <div class="info-item">
+                                <span class="info-label flex items-center gap-2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                    Nama Lengkap
+                                </span>
+                                <span class="info-value" id="infoNama">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label flex items-center gap-2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    Alamat
+                                </span>
+                                <span class="info-value" id="infoAlamat">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label flex items-center gap-2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="10" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                    RT/RW
+                                </span>
+                                <span class="info-value" id="infoRt">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label flex items-center gap-2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                                    </svg>
+                                    No. Meter
+                                </span>
+                                <span class="info-value font-mono" id="infoNoMeter">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label flex items-center gap-2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                    No. HP
+                                </span>
+                                <span class="info-value" id="infoNoHp">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label flex items-center gap-2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                    </svg>
+                                    Status
+                                </span>
+                                <span class="info-value">
+                                    <span class="badge badge-success" id="infoStatus">Aktif</span>
+                                </span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label flex items-center gap-2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                    Tanggal Daftar
+                                </span>
+                                <span class="info-value" id="infoTanggalDaftar">-</span>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Action Buttons -->
-                    <div class="action-buttons">
-                        <button class="btn btn-secondary" onclick="resetSearch()">
-                            <span>🔄</span>
-                            <span>Cek Pelanggan Lain</span>
-                        </button>
-                        <button class="btn btn-success" id="btnCetakStruk">
-                            <span>🧾</span>
-                            <span>Cetak Tagihan Saya</span>
-                        </button>
+                <!-- Billing History Card -->
+                <div class="riwayat-card" id="riwayatCard" style="display: none;">
+                    <div class="riwayat-header">
+                        <div class="flex items-center justify-between">
+                            <h3 class="flex items-center gap-2">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                Riwayat Tagihan
+                            </h3>
+                            <div class="flex gap-2">
+                                <button onclick="exportData()" class="btn btn-sm btn-outline">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    Export
+                                </button>
+                                <button onclick="printData()" class="btn btn-sm btn-outline">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                        <rect x="6" y="14" width="12" height="8"></rect>
+                                    </svg>
+                                    Cetak
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                </section>
-            </div>
-        </main>
+                    <div class="riwayat-body">
+                        <!-- Summary Stats -->
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                            <div class="stat-card">
+                                <div class="stat-icon primary">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                    </svg>
+                                </div>
+                                <div class="stat-value" id="totalTagihan">Rp 0</div>
+                                <div class="stat-label">Total Tagihan</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon success">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="stat-value" id="totalLunas">0</div>
+                                <div class="stat-label">Sudah Lunas</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon warning">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="stat-value" id="totalBelumBayar">0</div>
+                                <div class="stat-label">Belum Bayar</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon error">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                                    </svg>
+                                </div>
+                                <div class="stat-value" id="totalTerlambat">0</div>
+                                <div class="stat-label">Terlambat</div>
+                            </div>
+                        </div>
 
-        <!-- Footer -->
-        <footer class="public-footer">
-            <div class="container">
-                <div class="footer-content">
-                    <div class="footer-section">
-                        <h4>💧 Air Bersih Sumber Agung</h4>
-                        <p id="footerAlamat">Jl. Contoh No. 123, Desa Example</p>
-                        <p id="footerTelp">📞 (021) 1234-5678</p>
-                    </div>
-                    <div class="footer-section">
-                        <h4>Layanan</h4>
-                        <p>🕐 Senin - Jumat: 08:00 - 16:00</p>
-                        <p>🕐 Sabtu: 08:00 - 12:00</p>
-                        <p>📞 Hotline: 0812-3456-7890</p>
-                    </div>
-                    <div class="footer-section">
-                        <h4>Bantuan</h4>
-                        <p>📧 Email: info@sumberagung.com</p>
-                        <p>💬 WhatsApp: 0812-3456-7890</p>
-                        <p>🌐 www.sumberagung.com</p>
+                        <!-- Table -->
+                        <div class="table-responsive">
+                            <table class="table data-table" id="tagihanTable">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Periode</th>
+                                        <th>Volume (m³)</th>
+                                        <th>Biaya Air</th>
+                                        <th>Abonemen</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Tanggal Bayar</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tagihanTableBody">
+                                    <!-- Data akan diisi oleh JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- No Data Message -->
+                        <div id="noTagihanMessage" class="text-center" style="display: none; padding: var(--space-8);">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto var(--space-4);">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                            <p class="text-gray-600">Belum ada riwayat tagihan untuk pelanggan ini.</p>
+                        </div>
                     </div>
                 </div>
-                <div class="footer-bottom">
-                    <p>&copy; 2024 Air Bersih Sumber Agung. All rights reserved.</p>
-                    <p>Dikembangkan dengan ❤️ untuk kemudahan warga</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="public-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Tentang Kami</h4>
+                    <p>PDAM Air Bersih Sumber Agung adalah penyedia layanan air bersih terpercaya untuk masyarakat. Kami berkomitmen memberikan pelayanan terbaik dengan kualitas air yang terjamin.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Layanan</h4>
+                    <p>✓ Cek tagihan online<br>
+                    ✓ Pembayaran tagihan<br>
+                    ✓ Pendaftaran pelanggan baru<br>
+                    ✓ Pengaduan dan keluhan</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontak</h4>
+                    <p>📍 Jl. Contoh No. 123, RT 001/RW 002<br>
+                    📞 (021) 1234-5678<br>
+                    📧 info@sumberagung.com<br>
+                    🕐 Senin - Jumat: 08:00 - 16:00</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Bantuan</h4>
+                    <p>Butuh bantuan? Hubungi kami melalui:<br>
+                    • Telepon: (021) 1234-5678<br>
+                    • Email: support@sumberagung.com<br>
+                    • WhatsApp: 0812-3456-7890</p>
                 </div>
             </div>
-        </footer>
-    </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PDAM Air Bersih Sumber Agung. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
 
     <!-- Toast Notification -->
     <div class="toast" id="toast">
-        <span class="toast-message" id="toastMessage"></span>
+        <div class="flex items-center gap-3">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="toastMessage">Pesan notifikasi</span>
+        </div>
     </div>
 
-    <script src="js/app.js"></script>
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
     <script>
         // API Configuration
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby_g3DZ4LRjY0yZv-8El6awdznfkn5edVG4DeUbibCs4zgc1un7nQ2QkkZrDlagGE2K/exec';
         
-        // Global variables
         let currentPelanggan = null;
         let riwayatTagihan = [];
-        let pengaturan = {};
-
-        // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
-            initializePage();
-            setupEventListeners();
-        });
 
         // Initialize page
-        async function initializePage() {
-            try {
-                // Load pengaturan untuk header dan footer
-                await loadPengaturan();
-                
-                // Setup search suggestions
-                setupSearchSuggestions();
-                
-            } catch (error) {
-                console.error('Error initializing page:', error);
-            }
-        }
-
-        // Setup event listeners
-        function setupEventListeners() {
-            // Search form
-            document.getElementById('searchForm').addEventListener('submit', cariPelanggan);
-            
-            // Action buttons
-            document.getElementById('btnCetakRiwayat').addEventListener('click', cetakRiwayat);
-            document.getElementById('btnCetakStruk').addEventListener('click', cetakStruk);
-            
-            // Search input enter key
-            document.getElementById('searchInput').addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    cariPelanggan(e);
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide loading screen
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    loadingScreen.style.display = 'none';
                 }
+            }, 500);
+            
+            // Setup form submission
+            const searchForm = document.getElementById('searchForm');
+            if (searchForm) {
+                searchForm.addEventListener('submit', cariPelanggan);
+            }
+            
+            // Load organization info
+            loadOrgInfo();
+        });
+
+        // Load organization information (with timeout)
+        async function loadOrgInfo() {
+            // Set timeout untuk API call (5 detik)
+            const timeoutPromise = new Promise((_, reject) => {
+                setTimeout(() => reject(new Error('Timeout')), 5000);
             });
-        }
 
-        // Load pengaturan
-        async function loadPengaturan() {
             try {
-                const response = await apiGetPengaturan();
-                pengaturan = response || {};
-                
-                // Update header dan footer
-                document.getElementById('orgNama').textContent = pengaturan.nama_organisasi || 'Air Bersih Sumber Agung';
-                document.getElementById('orgAlamat').textContent = pengaturan.alamat || 'Jl. Contoh No. 123, Desa Example';
-                document.getElementById('footerAlamat').textContent = pengaturan.alamat || 'Jl. Contoh No. 123, Desa Example';
-                document.getElementById('footerTelp').textContent = pengaturan.no_telp ? `📞 ${pengaturan.no_telp}` : '📞 (021) 1234-5678';
-                
+                const response = await Promise.race([
+                    callAPI({ action: 'getPengaturan' }),
+                    timeoutPromise
+                ]);
+                if (response && response.nama_organisasi) {
+                    document.getElementById('orgNama').textContent = response.nama_organisasi;
+                    document.getElementById('orgAlamat').textContent = response.alamat || 'PDAM Terpercaya untuk Masyarakat';
+                }
             } catch (error) {
-                console.error('Error loading pengaturan:', error);
-                // Use default values if failed
+                console.log('Using default org info due to:', error.message);
+                // Gunakan default values tanpa menunggu API
+                document.getElementById('orgNama').textContent = 'Air Bersih Sumber Agung';
+                document.getElementById('orgAlamat').textContent = 'PDAM Terpercaya untuk Masyarakat';
             }
         }
 
-        // Setup search suggestions (optional)
-        async function setupSearchSuggestions() {
-            try {
-                const response = await apiGetPelanggan();
-                const pelanggan = response || [];
-                
-                // Create datalist for suggestions
-                const datalist = document.createElement('datalist');
-                datalist.id = 'pelangganSuggestions';
-                
-                pelanggan.forEach(p => {
-                    if (p.status_aktif === 'Aktif') {
-                        const option = document.createElement('option');
-                        option.value = p.id_pelanggan;
-                        option.textContent = `${p.id_pelanggan} - ${p.nama}`;
-                        datalist.appendChild(option);
-                    }
-                });
-                
-                document.getElementById('searchInput').setAttribute('list', 'pelangganSuggestions');
-                document.body.appendChild(datalist);
-                
-            } catch (error) {
-                console.error('Error setting up suggestions:', error);
-            }
-        }
-
-        // Cari pelanggan
+        // Search customer function
         async function cariPelanggan(e) {
             e.preventDefault();
             
@@ -324,61 +457,231 @@
                 showToast('Masukkan ID Pelanggan atau nama', 'warning');
                 return;
             }
-            
-            // Show loading
-            document.getElementById('loadingState').style.display = 'block';
-            document.getElementById('notFoundState').style.display = 'none';
-            document.getElementById('resultsSection').style.display = 'none';
-            
+
+            // Show loading state
+            showLoadingState();
+
             try {
-                // Cari pelanggan dengan simple JSONP
-                const pelangganResponse = await callAPI({ 
-                    action: 'searchPelanggan', 
-                    query: query 
+                // Set timeout untuk API calls (15 detik)
+                const timeoutPromise = new Promise((_, reject) => {
+                    setTimeout(() => reject(new Error('Search timeout')), 15000);
                 });
-                
+
+                // Search customer dengan timeout
+                const pelangganResponse = await Promise.race([
+                    callAPI({ action: 'searchPelanggan', query: query }),
+                    timeoutPromise
+                ]);
                 const pelanggan = pelangganResponse && pelangganResponse.length > 0 ? pelangganResponse[0] : null;
-                
+
                 if (!pelanggan) {
-                    document.getElementById('loadingState').style.display = 'none';
-                    document.getElementById('notFoundState').style.display = 'block';
+                    showNotFoundState();
                     return;
                 }
-                
+
                 currentPelanggan = pelanggan;
                 
-                // Load riwayat tagihan
-                const tagihanResponse = await callAPI({ 
-                    action: 'cekTagihanWarga', 
-                    id_pelanggan: pelanggan.id_pelanggan 
-                });
-                
+                // Get billing history dengan timeout
+                const tagihanResponse = await Promise.race([
+                    callAPI({ action: 'cekTagihanWarga', id_pelanggan: pelanggan.id_pelanggan }),
+                    timeoutPromise
+                ]);
                 riwayatTagihan = tagihanResponse || [];
                 
-                // Tampilkan hasil
+                // Display results
                 tampilkanHasil();
-                
+
             } catch (error) {
                 console.error('Error searching pelanggan:', error);
-                showToast('Gagal mencari data pelanggan', 'error');
-                document.getElementById('loadingState').style.display = 'none';
+                if (error.message === 'Search timeout') {
+                    showToast('Pencarian terlalu lama. Periksa koneksi internet Anda dan coba lagi.', 'error');
+                } else {
+                    showToast('Gagal mencari data pelanggan. Silakan coba lagi.', 'error');
+                }
+                hideLoadingState();
             }
         }
-        
-        // Simple API call function (sama seperti di test-api.html)
+
+        // Show loading state
+        function showLoadingState() {
+            document.getElementById('loadingState').style.display = 'block';
+            document.getElementById('notFoundState').style.display = 'none';
+            document.getElementById('pelangganInfo').style.display = 'none';
+            document.getElementById('riwayatCard').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'block';
+        }
+
+        // Hide loading state
+        function hideLoadingState() {
+            document.getElementById('loadingState').style.display = 'none';
+        }
+
+        // Show not found state
+        function showNotFoundState() {
+            hideLoadingState();
+            document.getElementById('notFoundState').style.display = 'block';
+        }
+
+        // Display search results
+        function tampilkanHasil() {
+            hideLoadingState();
+            
+            // Display customer info
+            const info = currentPelanggan;
+            document.getElementById('infoIdPelanggan').textContent = info.id_pelanggan || '-';
+            document.getElementById('infoNama').textContent = info.nama || '-';
+            document.getElementById('infoAlamat').textContent = info.alamat || '-';
+            document.getElementById('infoRt').textContent = info.rt || '-';
+            document.getElementById('infoNoMeter').textContent = info.no_meter || '-';
+            document.getElementById('infoNoHp').textContent = info.no_hp || '-';
+            document.getElementById('infoTanggalDaftar').textContent = formatDate(info.tanggal_daftar) || '-';
+            
+            // Status badge
+            const statusBadge = document.getElementById('infoStatus');
+            if (info.status_aktif === 'Aktif') {
+                statusBadge.className = 'badge badge-success';
+                statusBadge.textContent = 'Aktif';
+            } else {
+                statusBadge.className = 'badge badge-error';
+                statusBadge.textContent = 'Tidak Aktif';
+            }
+            
+            document.getElementById('pelangganInfo').style.display = 'block';
+            
+            // Calculate and display statistics
+            updateStatistics();
+            
+            // Display billing history
+            if (riwayatTagihan && riwayatTagihan.length > 0) {
+                const tbody = document.getElementById('tagihanTableBody');
+                tbody.innerHTML = '';
+                
+                riwayatTagihan.forEach((tagihan, index) => {
+                    const row = document.createElement('tr');
+                    
+                    const statusBadge = getStatusBadge(tagihan.status);
+                    const tanggalBayar = tagihan.tanggal_bayar ? formatDate(tagihan.tanggal_bayar) : '-';
+                    const periode = `${getMonthName(tagihan.bulan)} ${tagihan.tahun}`;
+                    
+                    row.innerHTML = `
+                        <td class="font-mono">${index + 1}</td>
+                        <td class="font-semibold">${periode}</td>
+                        <td class="text-center">${tagihan.pemakaian || 0} m³</td>
+                        <td class="text-right">Rp ${formatNumber(tagihan.biaya_air || 0)}</td>
+                        <td class="text-right">Rp ${formatNumber(tagihan.biaya_abonemen || 0)}</td>
+                        <td class="text-right font-semibold">Rp ${formatNumber(tagihan.total || 0)}</td>
+                        <td class="text-center">${statusBadge}</td>
+                        <td class="text-center">${tanggalBayar}</td>
+                    `;
+                    
+                    tbody.appendChild(row);
+                });
+                
+                document.getElementById('tagihanTable').style.display = 'table';
+                document.getElementById('noTagihanMessage').style.display = 'none';
+            } else {
+                document.getElementById('tagihanTable').style.display = 'none';
+                document.getElementById('noTagihanMessage').style.display = 'block';
+            }
+            
+            document.getElementById('riwayatCard').style.display = 'block';
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            let totalTagihan = 0;
+            let totalLunas = 0;
+            let totalBelumBayar = 0;
+            let totalTerlambat = 0;
+            
+            if (riwayatTagihan && riwayatTagihan.length > 0) {
+                riwayatTagihan.forEach(tagihan => {
+                    totalTagihan += parseFloat(tagihan.total || 0);
+                    
+                    switch(tagihan.status) {
+                        case 'Lunas':
+                            totalLunas++;
+                            break;
+                        case 'Belum Bayar':
+                            totalBelumBayar++;
+                            break;
+                        case 'Terlambat':
+                            totalTerlambat++;
+                            break;
+                    }
+                });
+            }
+            
+            document.getElementById('totalTagihan').textContent = 'Rp ' + formatNumber(totalTagihan);
+            document.getElementById('totalLunas').textContent = totalLunas;
+            document.getElementById('totalBelumBayar').textContent = totalBelumBayar;
+            document.getElementById('totalTerlambat').textContent = totalTerlambat;
+        }
+
+        // Reset search
+        function resetSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('searchInput').focus();
+        }
+
+        // Print info
+        function printInfo() {
+            window.print();
+        }
+
+        // Print data
+        function printData() {
+            window.print();
+        }
+
+        // Export data
+        function exportData() {
+            if (!riwayatTagihan || riwayatTagihan.length === 0) {
+                showToast('Tidak ada data untuk diekspor', 'warning');
+                return;
+            }
+            
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "No,ID Pelanggan,Nama,Periode,Volume,Biaya Air,Abonemen,Total,Status,Tanggal Bayar\n";
+            
+            riwayatTagihan.forEach((tagihan, index) => {
+                const periode = `${getMonthName(tagihan.bulan)} ${tagihan.tahun}`;
+                const row = [
+                    index + 1,
+                    `"${currentPelanggan.id_pelanggan}"`,
+                    `"${currentPelanggan.nama}"`,
+                    `"${periode}"`,
+                    tagihan.pemakaian || 0,
+                    tagihan.biaya_air || 0,
+                    tagihan.biaya_abonemen || 0,
+                    tagihan.total || 0,
+                    `"${tagihan.status}"`,
+                    `"${tagihan.tanggal_bayar || '-'}"`
+                ];
+                csvContent += row.join(',') + '\n';
+            });
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', `tagihan_${currentPelanggan.id_pelanggan}_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('Data berhasil diekspor', 'success');
+        }
+
+        // API call function
         function callAPI(params) {
             return new Promise((resolve, reject) => {
                 const callbackName = 'jsonp_cb_' + Date.now();
                 const script = document.createElement('script');
-                
-                // Add callback parameter
                 params.callback = callbackName;
-                
-                // Build query string
                 const queryString = Object.keys(params)
                     .map(key => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`)
                     .join('&');
-                
                 script.src = `${SCRIPT_URL}?${queryString}`;
                 
                 window[callbackName] = function(data) {
@@ -397,528 +700,58 @@
             });
         }
 
-        // Tampilkan hasil pencarian
-        function tampilkanHasil() {
-            // Hide loading dan not found
-            document.getElementById('loadingState').style.display = 'none';
-            document.getElementById('notFoundState').style.display = 'none';
-            
-            // Tampilkan results section
-            document.getElementById('resultsSection').style.display = 'block';
-            
-            // Update info pelanggan
-            document.getElementById('infoIdPelanggan').textContent = currentPelanggan.id_pelanggan;
-            document.getElementById('infoNama').textContent = currentPelanggan.nama;
-            document.getElementById('infoAlamat').textContent = currentPelanggan.alamat;
-            document.getElementById('infoRT').textContent = currentPelanggan.rt || '-';
-            document.getElementById('infoNoMeter').textContent = currentPelanggan.no_meter;
-            document.getElementById('infoNoHP').textContent = currentPelanggan.no_hp || '-';
-            
-            // Tampilkan riwayat tagihan
-            tampilkanRiwayatTagihan();
-            
-            // Scroll ke results
-            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // Tampilkan riwayat tagihan
-        function tampilkanRiwayatTagihan() {
-            const tbody = document.getElementById('tabelRiwayatBody');
-            
-            if (riwayatTagihan.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" class="text-center">Belum ada riwayat tagihan</td></tr>';
-                document.getElementById('riwayatSummary').style.display = 'none';
-                return;
-            }
-            
-            // Sort by periode terbaru
-            riwayatTagihan.sort((a, b) => {
-                if (b.tahun !== a.tahun) return b.tahun - a.tahun;
-                return b.bulan - a.bulan;
+        // Utility functions
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
             });
-            
-            // Ambil 6 bulan terakhir
-            const enamBulanTerakhir = riwayatTagihan.slice(0, 6);
-            
-            tbody.innerHTML = enamBulanTerakhir.map(t => {
-                const statusClass = t.status === 'Lunas' ? 'badge-success' : 'badge-warning';
-                const statusText = t.status === 'Lunas' ? '✅ Lunas' : '⏳ Belum';
-                
-                return `
-                    <tr>
-                        <td class="text-center">${getNamaBulan(parseInt(t.bulan))} ${t.tahun}</td>
-                        <td class="text-right">${t.pemakaian} m³</td>
-                        <td class="text-right">${formatRupiah(t.biaya_air)}</td>
-                        <td class="text-right">${formatRupiah(t.biaya_abonemen)}</td>
-                        <td class="text-right"><strong>${formatRupiah(t.total)}</strong></td>
-                        <td class="text-center">
-                            <span class="badge ${statusClass}">${statusText}</span>
-                        </td>
-                        <td class="text-center">${t.tanggal_bayar || '-'}</td>
-                    </tr>
-                `;
-            }).join('');
-            
-            // Update summary
-            updateRiwayatSummary(enamBulanTerakhir);
         }
 
-        // Update riwayat summary
-        function updateRiwayatSummary(tagihan) {
-            const total = tagihan.reduce((sum, t) => sum + parseFloat(t.total || 0), 0);
-            const lunas = tagihan.filter(t => t.status === 'Lunas').reduce((sum, t) => sum + parseFloat(t.total || 0), 0);
-            const belum = total - lunas;
-            
-            document.getElementById('summaryTotal').textContent = formatRupiah(total);
-            document.getElementById('summaryLunas').textContent = formatRupiah(lunas);
-            document.getElementById('summaryBelum').textContent = formatRupiah(belum);
-            document.getElementById('riwayatSummary').style.display = 'block';
+        function formatNumber(num) {
+            return parseFloat(num || 0).toLocaleString('id-ID');
         }
 
-        // Reset search
-        function resetSearch() {
-            document.getElementById('searchInput').value = '';
-            document.getElementById('loadingState').style.display = 'none';
-            document.getElementById('notFoundState').style.display = 'none';
-            document.getElementById('resultsSection').style.display = 'none';
-            currentPelanggan = null;
-            riwayatTagihan = [];
-            
-            // Focus ke search input
-            document.getElementById('searchInput').focus();
+        function getMonthName(monthNumber) {
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 
+                          'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            return months[parseInt(monthNumber) - 1] || '-';
         }
 
-        // Cetak riwayat
-        function cetakRiwayat() {
-            if (!currentPelanggan || riwayatTagihan.length === 0) {
-                showToast('Tidak ada data yang bisa dicetak', 'warning');
-                return;
+        function getStatusBadge(status) {
+            switch(status) {
+                case 'Lunas':
+                    return '<span class="badge badge-success">Lunas</span>';
+                case 'Belum Bayar':
+                    return '<span class="badge badge-warning">Belum Bayar</span>';
+                case 'Terlambat':
+                    return '<span class="badge badge-error">Terlambat</span>';
+                default:
+                    return '<span class="badge badge-info">' + status + '</span>';
             }
-            
-            printElement('#resultsSection');
         }
 
-        // Cetak struk (generate struk untuk semua tagihan)
-        function cetakStruk() {
-            if (!currentPelanggan || riwayatTagihan.length === 0) {
-                showToast('Tidak ada data yang bisa dicetak', 'warning');
-                return;
-            }
+        // Toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
             
-            // Generate struk content
-            const strukContent = generateStrukLengkap();
+            toastMessage.textContent = message;
+            toast.className = 'toast ' + type;
             
-            // Create print window
-            const printWindow = window.open('', '_blank');
-            printWindow.document.write(`
-                <!DOCTYPE html>
-                <html>
-                <head>
-                    <title>Struk Tagihan - ${currentPelanggan.nama}</title>
-                    <style>
-                        body { font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.4; padding: 20px; }
-                        .struk-header { text-align: center; margin-bottom: 20px; }
-                        .struk-header h2 { margin: 0; color: #0D47A1; }
-                        .info-row { display: flex; justify-content: space-between; margin: 8px 0; }
-                        .tagihan-item { margin: 15px 0; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
-                        .total-row { font-weight: bold; border-top: 1px solid #ddd; padding-top: 10px; }
-                        .badge-success { color: #4CAF50; }
-                        .badge-warning { color: #FF9800; }
-                        .footer { margin-top: 30px; text-align: center; font-size: 10px; color: #666; }
-                    </style>
-                </head>
-                <body>
-                    ${strukContent}
-                </body>
-                </html>
-            `);
+            // Show toast
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 100);
             
-            printWindow.document.close();
-            printWindow.focus();
-            printWindow.print();
-            printWindow.close();
-        }
-
-        // Generate struk lengkap
-        function generateStrukLengkap() {
-            const tagihanAktif = riwayatTagihan.filter(t => t.status !== 'Lunas').slice(0, 3); // Max 3 tagihan belum lunas
-            
-            let struk = `
-                <div class="struk-header">
-                    <h2>💧 ${pengaturan.nama_organisasi || 'Air Bersih Sumber Agung'}</h2>
-                    <p>${pengaturan.alamat || 'Jl. Contoh No. 123'}</p>
-                    <hr>
-                </div>
-                
-                <div class="info-pelanggan">
-                    <div class="info-row">
-                        <span><strong>ID Pelanggan:</strong></span>
-                        <span><strong>${currentPelanggan.id_pelanggan}</strong></span>
-                    </div>
-                    <div class="info-row">
-                        <span><strong>Nama:</strong></span>
-                        <span><strong>${currentPelanggan.nama}</strong></span>
-                    </div>
-                    <div class="info-row">
-                        <span>Alamat:</span>
-                        <span>${currentPelanggan.alamat}</span>
-                    </div>
-                    <div class="info-row">
-                        <span>No HP:</span>
-                        <span>${currentPelanggan.no_hp || '-'}</span>
-                    </div>
-                </div>
-                
-                <hr>
-                
-                <h3>📋 Tagihan Belum Lunas</h3>
-            `;
-            
-            if (tagihanAktif.length === 0) {
-                struk += '<p><em>Semua tagihan sudah lunas. Terima kasih!</em></p>';
-            } else {
-                tagihanAktif.forEach((t, index) => {
-                    struk += `
-                        <div class="tagihan-item">
-                            <div class="info-row">
-                                <span><strong>${index + 1}. ${getNamaBulan(parseInt(t.bulan))} ${t.tahun}</strong></span>
-                                <span class="${t.status === 'Lunas' ? 'badge-success' : 'badge-warning'}">
-                                    ${t.status === 'Lunas' ? 'LUNAS' : 'BELUM LUNAS'}
-                                </span>
-                            </div>
-                            <div class="info-row">
-                                <span>Pemakaian: ${t.pemakaian} m³</span>
-                                <span>${formatRupiah(t.total)}</span>
-                            </div>
-                        </div>
-                    `;
-                });
-                
-                const totalBelum = tagihanAktif.reduce((sum, t) => sum + parseFloat(t.total || 0), 0);
-                struk += `
-                    <div class="info-row total-row">
-                        <span><strong>TOTAL BELUM LUNAS:</strong></span>
-                        <span><strong>${formatRupiah(totalBelum)}</strong></span>
-                    </div>
-                `;
-            }
-            
-            struk += `
-                <div class="footer">
-                    <hr>
-                    <p><strong>Cetak tanggal:</strong> ${formatTanggalIndonesia(new Date(), true)}</p>
-                    <p>Struk ini sah sebagai bukti tagihan</p>
-                    <p>Terima kasih atas kepercayaan Anda</p>
-                </div>
-            `;
-            
-            return struk;
+            // Hide toast after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
         }
     </script>
-
-    <style>
-        /* Public Page Styles */
-        .public-container {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-        }
-        
-        .public-header {
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo-section {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        
-        .logo {
-            font-size: 2.5rem;
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--primary-color);
-            color: white;
-            border-radius: 50%;
-        }
-        
-        .org-info h1 {
-            margin: 0;
-            color: var(--primary-color);
-            font-size: 1.5rem;
-        }
-        
-        .org-info p {
-            margin: 0;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-        
-        .header-actions {
-            display: flex;
-            gap: 10px;
-        }
-        
-        .btn-outline {
-            background: white;
-            color: var(--primary-color);
-            border: 2px solid var(--primary-color);
-        }
-        
-        .btn-outline:hover {
-            background: var(--primary-color);
-            color: white;
-        }
-        
-        .public-main {
-            padding: 40px 0;
-        }
-        
-        .hero-section {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-        
-        .hero-content h2 {
-            color: var(--primary-color);
-            font-size: 2rem;
-            margin-bottom: 10px;
-        }
-        
-        .hero-content p {
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-        }
-        
-        .search-section {
-            margin-bottom: 40px;
-        }
-        
-        .search-card {
-            background: white;
-            padding: 30px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-md);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        .search-input-group {
-            display: flex;
-            gap: 10px;
-        }
-        
-        .search-input {
-            flex: 1;
-        }
-        
-        .search-btn {
-            white-space: nowrap;
-        }
-        
-        .loading-state, .not-found-state {
-            text-align: center;
-            padding: 60px 20px;
-        }
-        
-        .loading-content .spinner {
-            margin: 0 auto 20px;
-        }
-        
-        .not-found-icon {
-            font-size: 4rem;
-            margin-bottom: 20px;
-        }
-        
-        .not-found-content h3 {
-            color: var(--danger-color);
-            margin-bottom: 10px;
-        }
-        
-        .results-section {
-            animation: fadeIn 0.5s ease;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .pelanggan-info-card, .riwayat-card {
-            background: white;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-md);
-            margin-bottom: 20px;
-            overflow: hidden;
-        }
-        
-        .info-header, .riwayat-header {
-            background: var(--secondary-color);
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .info-header h3, .riwayat-header h3 {
-            margin: 0;
-            color: var(--primary-color);
-        }
-        
-        .info-body, .riwayat-body {
-            padding: 20px;
-        }
-        
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-        }
-        
-        .info-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-        
-        .info-label {
-            font-weight: 500;
-            color: var(--text-secondary);
-        }
-        
-        .info-value {
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-        
-        .riwayat-summary {
-            background: var(--secondary-color);
-            padding: 15px;
-            border-radius: var(--border-radius);
-            margin-top: 15px;
-        }
-        
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            margin: 8px 0;
-        }
-        
-        .action-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            margin-top: 30px;
-        }
-        
-        .public-footer {
-            background: var(--primary-color);
-            color: white;
-            padding: 40px 0 20px;
-            margin-top: 60px;
-        }
-        
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-        
-        .footer-section h4 {
-            margin-bottom: 15px;
-            color: white;
-        }
-        
-        .footer-section p {
-            margin: 5px 0;
-            opacity: 0.9;
-        }
-        
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.2);
-            padding-top: 20px;
-            text-align: center;
-            opacity: 0.8;
-        }
-        
-        .badge {
-            padding: 4px 8px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-        
-        .badge-success {
-            background: rgba(76, 175, 80, 0.1);
-            color: var(--success-color);
-        }
-        
-        .badge-warning {
-            background: rgba(255, 152, 0, 0.1);
-            color: var(--warning-color);
-        }
-        
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                gap: 15px;
-            }
-            
-            .logo-section {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .search-input-group {
-                flex-direction: column;
-            }
-            
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .action-buttons {
-                flex-direction: column;
-            }
-            
-            .footer-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-        }
-        
-        @media print {
-            .public-header, .action-buttons, .btn {
-                display: none !important;
-            }
-            
-            .public-main {
-                padding: 0;
-            }
-            
-            .pelanggan-info-card, .riwayat-card {
-                box-shadow: none;
-                border: 1px solid #000;
-            }
-        }
-    </style>
 </body>
 </html>
