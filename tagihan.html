@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Tagihan - Air Bersih Sumber Agung</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-small">💧</div>
+            <div class="sidebar-title">
+                <span class="title-main">Sumber Agung</span>
+                <span class="title-sub">Admin Panel</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="pelanggan.html" class="nav-item">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">Pelanggan</span>
+            </a>
+            <a href="tagihan.html" class="nav-item active">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Input Tagihan</span>
+            </a>
+            <a href="rekap.html" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Rekap</span>
+            </a>
+            <a href="pengaturan.html" class="nav-item">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Pengaturan</span>
+            </a>
+            <a href="#" class="nav-item" id="logoutBtn">
+                <span class="nav-icon">🚪</span>
+                <span class="nav-text">Logout</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="petugas-info">
+                <span class="petugas-nama" id="petugasNama">Petugas</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <header class="top-header">
+            <button class="hamburger" id="hamburgerBtn">☰</button>
+            <h1>Input Tagihan Bulanan</h1>
+            <div class="header-date" id="headerDate"></div>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Form Input Tagihan -->
+            <div class="card mb-2">
+                <div class="card-header">
+                    <h2>📝 Form Input Tagihan</h2>
+                </div>
+                <div class="card-body">
+                    <form id="formTagihan">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="selectPelanggan">Pelanggan *</label>
+                                <select id="selectPelanggan" class="form-control" required>
+                                    <option value="">-- Pilih Pelanggan --</option>
+                                </select>
+                                <input type="text" id="searchPelanggan" class="form-control mt-1" placeholder="Cari pelanggan..." style="display: none;">
+                            </div>
+                            <div class="form-group">
+                                <label for="bulan">Bulan *</label>
+                                <select id="bulan" class="form-control" required>
+                                    <option value="">-- Pilih Bulan --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tahun">Tahun *</label>
+                                <select id="tahun" class="form-control" required>
+                                    <option value="">-- Pilih Tahun --</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="meterLalu">Meter Bulan Lalu (m³)</label>
+                                <input type="number" id="meterLalu" class="form-control" min="0" step="0.001" readonly placeholder="Auto-fill">
+                            </div>
+                            <div class="form-group">
+                                <label for="meterIni">Meter Bulan Ini (m³) *</label>
+                                <input type="number" id="meterIni" class="form-control" min="0" step="0.001" required placeholder="Masukkan angka meter">
+                            </div>
+                        </div>
+
+                        <!-- Preview Kalkulasi -->
+                        <div class="calculation-preview" id="calculationPreview" style="display: none;">
+                            <div class="card" style="background: var(--secondary-color);">
+                                <div class="card-header">
+                                    <h3>💰 Preview Kalkulasi</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="calc-row">
+                                        <span>Pemakaian:</span>
+                                        <span id="previewPemakaian">0 m³</span>
+                                    </div>
+                                    <div class="calc-row">
+                                        <span>Tarif Air:</span>
+                                        <span id="previewTarif">Rp 0</span>
+                                    </div>
+                                    <div class="calc-row">
+                                        <span>Biaya Abonemen:</span>
+                                        <span id="previewAbonemen">Rp 0</span>
+                                    </div>
+                                    <div class="calc-row total">
+                                        <span><strong>TOTAL:</strong></span>
+                                        <span id="previewTotal"><strong>Rp 0</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dicatatOleh">Dicatat Oleh</label>
+                            <input type="text" id="dicatatOleh" class="form-control" readonly>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="btnSimpanTagihan">
+                                <span>💾</span>
+                                <span>Simpan Tagihan</span>
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="btnResetForm">
+                                <span>🔄</span>
+                                <span>Reset Form</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Riwayat Input Terbaru -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>📋 Riwayat Input Terbaru</h2>
+                    <div class="filter-group">
+                        <select id="filterBulan" class="form-control">
+                            <option value="">Semua Bulan</option>
+                        </select>
+                        <select id="filterTahun" class="form-control">
+                            <option value="">Semua Tahun</option>
+                        </select>
+                        <button class="btn btn-primary" id="btnFilter">Filter</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table" id="tabelRiwayat">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal Input</th>
+                                    <th>ID Pelanggan</th>
+                                    <th>Nama</th>
+                                    <th>Periode</th>
+                                    <th>Pemakaian</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Petugas</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelRiwayatBody">
+                                <tr>
+                                    <td colspan="8" class="text-center">Memuat data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Cek autentikasi
+        if (!checkAuth()) {
+            window.location.href = 'login.html';
+        }
+
+        // Global variables
+        let dataPelanggan = [];
+        let pengaturan = {};
+        let currentMeterLalu = 0;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('petugasNama').textContent = sessionStorage.getItem('nama_petugas') || 'Petugas';
+            document.getElementById('headerDate').textContent = formatTanggalIndonesia(new Date());
+            document.getElementById('dicatatOleh').value = sessionStorage.getItem('nama_petugas') || 'Petugas';
+            
+            initializePage();
+            setupEventListeners();
+        });
+
+        // Initialize page
+        async function initializePage() {
+            try {
+                showLoading('Memuat data...');
+                
+                // Load data secara paralel
+                const [pelangganResponse, pengaturanResponse] = await Promise.all([
+                    apiGetPelanggan(),
+                    apiGetPengaturan()
+                ]);
+                
+                dataPelanggan = pelangganResponse || [];
+                pengaturan = pengaturanResponse || {};
+                
+                // Setup dropdowns
+                setupPelangganDropdown();
+                setupBulanTahunDropdown();
+                setupFilterDropdowns();
+                
+                // Load riwayat
+                loadRiwayatTagihan();
+                
+            } catch (error) {
+                console.error('Error initializing page:', error);
+                showToast('Gagal memuat data awal', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Form submit
+            document.getElementById('formTagihan').addEventListener('submit', simpanTagihan);
+            
+            // Pelanggan selection
+            document.getElementById('selectPelanggan').addEventListener('change', onPelangganChange);
+            
+            // Meter input change
+            document.getElementById('meterIni').addEventListener('input', hitungKalkulasi);
+            
+            // Bulan/Tahun change
+            document.getElementById('bulan').addEventListener('change', onPeriodeChange);
+            document.getElementById('tahun').addEventListener('change', onPeriodeChange);
+            
+            // Buttons
+            document.getElementById('btnResetForm').addEventListener('click', resetForm);
+            document.getElementById('btnFilter').addEventListener('click', loadRiwayatTagihan);
+            
+            // Search pelanggan
+            setupSearchPelanggan();
+            
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                logout();
+            });
+            
+            // Mobile menu
+            document.getElementById('hamburgerBtn').addEventListener('click', function() {
+                document.getElementById('sidebar').classList.toggle('open');
+            });
+        }
+
+        // Setup pelanggan dropdown
+        function setupPelangganDropdown() {
+            const select = document.getElementById('selectPelanggan');
+            select.innerHTML = '<option value="">-- Pilih Pelanggan --</option>';
+            
+            dataPelanggan.forEach(p => {
+                if (p.status_aktif === 'Aktif') {
+                    const option = document.createElement('option');
+                    option.value = p.id_pelanggan;
+                    option.textContent = `${p.id_pelanggan} - ${p.nama}`;
+                    select.appendChild(option);
+                }
+            });
+        }
+
+        // Setup bulan dan tahun dropdown
+        function setupBulanTahunDropdown() {
+            const bulanSelect = document.getElementById('bulan');
+            const tahunSelect = document.getElementById('tahun');
+            const currentYear = new Date().getFullYear();
+            
+            // Setup bulan
+            const months = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            
+            months.forEach((month, index) => {
+                const option = document.createElement('option');
+                option.value = index + 1;
+                option.textContent = month;
+                bulanSelect.appendChild(option);
+            });
+            
+            // Setup tahun (3 tahun ke belakang dan 1 tahun ke depan)
+            for (let year = currentYear - 3; year <= currentYear + 1; year++) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                tahunSelect.appendChild(option);
+            }
+            
+            // Set default ke bulan dan tahun sekarang
+            const now = new Date();
+            bulanSelect.value = now.getMonth() + 1;
+            tahunSelect.value = now.getFullYear();
+        }
+
+        // Setup filter dropdowns
+        function setupFilterDropdowns() {
+            const filterBulan = document.getElementById('filterBulan');
+            const filterTahun = document.getElementById('filterTahun');
+            
+            // Copy dari dropdown utama
+            const bulanSelect = document.getElementById('bulan');
+            const tahunSelect = document.getElementById('tahun');
+            
+            filterBulan.innerHTML = '<option value="">Semua Bulan</option>' + 
+                bulanSelect.innerHTML.substring(bulanSelect.innerHTML.indexOf('<option value="1">'));
+            
+            filterTahun.innerHTML = '<option value="">Semua Tahun</option>' + 
+                tahunSelect.innerHTML.substring(tahunSelect.innerHTML.indexOf('<option value="' + (new Date().getFullYear() - 3) + '">'));
+        }
+
+        // Setup search pelanggan
+        function setupSearchPelanggan() {
+            const select = document.getElementById('selectPelanggan');
+            const searchInput = document.getElementById('searchPelanggan');
+            
+            // Tampilkan search input jika ada banyak pelanggan
+            if (dataPelanggan.length > 10) {
+                searchInput.style.display = 'block';
+                select.style.display = 'none';
+                
+                searchInput.addEventListener('input', debounce(function(e) {
+                    const query = e.target.value.toLowerCase();
+                    const filtered = dataPelanggan.filter(p => 
+                        p.status_aktif === 'Aktif' && (
+                            p.id_pelanggan.toLowerCase().includes(query) ||
+                            p.nama.toLowerCase().includes(query)
+                        )
+                    );
+                    
+                    // Update select dengan hasil filter
+                    select.innerHTML = '<option value="">-- Pilih Pelanggan --</option>';
+                    filtered.forEach(p => {
+                        const option = document.createElement('option');
+                        option.value = p.id_pelanggan;
+                        option.textContent = `${p.id_pelanggan} - ${p.nama}`;
+                        select.appendChild(option);
+                    });
+                    
+                    // Tampilkan select dan pilih hasil pertama jika hanya ada satu
+                    if (filtered.length > 0) {
+                        select.style.display = 'block';
+                        if (filtered.length === 1) {
+                            select.value = filtered[0].id_pelanggan;
+                            onPelangganChange();
+                        }
+                    } else {
+                        select.style.display = 'none';
+                    }
+                }, 300));
+            }
+        }
+
+        // On pelanggan change
+        async function onPelangganChange() {
+            const idPelanggan = document.getElementById('selectPelanggan').value;
+            if (!idPelanggan) {
+                document.getElementById('meterLalu').value = '';
+                currentMeterLalu = 0;
+                hitungKalkulasi();
+                return;
+            }
+            
+            try {
+                // Load meter terakhir
+                const response = await apiGetMeterTerakhir(idPelanggan);
+                currentMeterLalu = response.meter_terakhir || 0;
+                document.getElementById('meterLalu').value = currentMeterLalu;
+                
+                hitungKalkulasi();
+            } catch (error) {
+                console.error('Error getting meter terakhir:', error);
+                document.getElementById('meterLalu').value = '0';
+                currentMeterLalu = 0;
+            }
+        }
+
+        // On periode change
+        function onPeriodeChange() {
+            const idPelanggan = document.getElementById('selectPelanggan').value;
+            const bulan = document.getElementById('bulan').value;
+            const tahun = document.getElementById('tahun').value;
+            
+            if (idPelanggan && bulan && tahun) {
+                cekTagihanExist(idPelanggan, bulan, tahun);
+            }
+        }
+
+        // Cek apakah tagihan sudah ada
+        async function cekTagihanExist(idPelanggan, bulan, tahun) {
+            try {
+                const response = await apiGetTagihan(parseInt(bulan), parseInt(tahun));
+                const exist = response && response.find(t => t.id_pelanggan === idPelanggan);
+                
+                if (exist) {
+                    showToast(`Tagihan untuk periode ${getNamaBulan(parseInt(bulan))} ${tahun} sudah ada!`, 'warning');
+                    document.getElementById('btnSimpanTagihan').disabled = true;
+                } else {
+                    document.getElementById('btnSimpanTagihan').disabled = false;
+                }
+            } catch (error) {
+                console.error('Error checking existing tagihan:', error);
+            }
+        }
+
+        // Hitung kalkulasi
+        function hitungKalkulasi() {
+            const meterIni = parseFloat(document.getElementById('meterIni').value) || 0;
+            const tarif = parseFloat(pengaturan.tarif_per_m3) || 2000;
+            const abonemen = parseFloat(pengaturan.biaya_abonemen) || 5000;
+            
+            const pemakaian = meterIni - currentMeterLalu;
+            const biayaAir = pemakaian * tarif;
+            const total = biayaAir + abonemen;
+            
+            // Update preview
+            document.getElementById('previewPemakaian').textContent = `${pemakaian.toFixed(3)} m³`;
+            document.getElementById('previewTarif').textContent = formatRupiah(biayaAir);
+            document.getElementById('previewAbonemen').textContent = formatRupiah(abonemen);
+            document.getElementById('previewTotal').innerHTML = `<strong>${formatRupiah(total)}</strong>`;
+            
+            // Tampilkan preview jika ada input
+            const preview = document.getElementById('calculationPreview');
+            if (meterIni > 0) {
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        // Simpan tagihan
+        async function simpanTagihan(e) {
+            e.preventDefault();
+            
+            const idPelanggan = document.getElementById('selectPelanggan').value;
+            const bulan = document.getElementById('bulan').value;
+            const tahun = document.getElementById('tahun').value;
+            const meterIni = parseFloat(document.getElementById('meterIni').value);
+            
+            if (!idPelanggan || !bulan || !tahun || isNaN(meterIni)) {
+                showToast('Mohon lengkapi semua field yang required!', 'error');
+                return;
+            }
+            
+            const pemakaian = meterIni - currentMeterLalu;
+            if (pemakaian < 0) {
+                showToast('Meter bulan ini tidak boleh lebih kecil dari meter bulan lalu!', 'error');
+                return;
+            }
+            
+            const tarif = parseFloat(pengaturan.tarif_per_m3) || 2000;
+            const abonemen = parseFloat(pengaturan.biaya_abonemen) || 5000;
+            const biayaAir = pemakaian * tarif;
+            const total = biayaAir + abonemen;
+            
+            const tagihanData = {
+                id_pelanggan: idPelanggan,
+                bulan: parseInt(bulan),
+                tahun: parseInt(tahun),
+                meter_lalu: currentMeterLalu,
+                meter_ini: meterIni,
+                pemakaian: pemakaian,
+                biaya_air: biayaAir,
+                biaya_abonemen: abonemen,
+                total: total,
+                dicatat_oleh: document.getElementById('dicatatOleh').value
+            };
+            
+            const btnSimpan = document.getElementById('btnSimpanTagihan');
+            const originalHTML = btnSimpan.innerHTML;
+            
+            try {
+                btnSimpan.disabled = true;
+                btnSimpan.innerHTML = '<div class="spinner-small"></div> Menyimpan...';
+                
+                const response = await apiAddTagihan(tagihanData);
+                
+                if (response.success) {
+                    showToast('Tagihan berhasil disimpan!', 'success');
+                    resetForm();
+                    loadRiwayatTagihan();
+                } else {
+                    showToast(response.message || 'Gagal menyimpan tagihan', 'error');
+                }
+            } catch (error) {
+                console.error('Error saving tagihan:', error);
+                showToast('Terjadi kesalahan saat menyimpan tagihan', 'error');
+            } finally {
+                btnSimpan.disabled = false;
+                btnSimpan.innerHTML = originalHTML;
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('formTagihan').reset();
+            document.getElementById('meterLalu').value = '';
+            currentMeterLalu = 0;
+            document.getElementById('calculationPreview').style.display = 'none';
+            document.getElementById('btnSimpanTagihan').disabled = false;
+            
+            // Reset dropdown ke default
+            const now = new Date();
+            document.getElementById('bulan').value = now.getMonth() + 1;
+            document.getElementById('tahun').value = now.getFullYear();
+        }
+
+        // Load riwayat tagihan
+        async function loadRiwayatTagihan() {
+            try {
+                const filterBulan = document.getElementById('filterBulan').value;
+                const filterTahun = document.getElementById('filterTahun').value;
+                
+                let params = {};
+                if (filterBulan) params.bulan = parseInt(filterBulan);
+                if (filterTahun) params.tahun = parseInt(filterTahun);
+                
+                const response = await fetchWithJSONP(SCRIPT_URL, {
+                    action: 'getTagihan',
+                    ...params
+                });
+                
+                const tagihan = response || [];
+                tampilkanRiwayat(tagihan);
+                
+            } catch (error) {
+                console.error('Error loading riwayat:', error);
+                document.getElementById('tabelRiwayatBody').innerHTML = 
+                    '<tr><td colspan="8" class="text-center text-danger">Gagal memuat data</td></tr>';
+            }
+        }
+
+        // Tampilkan riwayat
+        function tampilkanRiwayat(tagihan) {
+            const tbody = document.getElementById('tabelRiwayatBody');
+            
+            if (tagihan.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center">Tidak ada data riwayat</td></tr>';
+                return;
+            }
+            
+            // Sort by tanggal input terbaru
+            tagihan.sort((a, b) => new Date(b.tanggal_input || b.created_at) - new Date(a.tanggal_input || b.created_at));
+            
+            tbody.innerHTML = tagihan.slice(0, 20).map(t => `
+                <tr>
+                    <td>${formatTanggalIndonesia(t.tanggal_input || t.created_at)}</td>
+                    <td><strong>${t.id_pelanggan}</strong></td>
+                    <td>${t.nama_pelanggan}</td>
+                    <td>${getNamaBulan(parseInt(t.bulan))} ${t.tahun}</td>
+                    <td class="text-right">${t.pemakaian} m³</td>
+                    <td class="text-right">${formatRupiah(t.total)}</td>
+                    <td class="text-center">
+                        <span class="badge ${t.status === 'Lunas' ? 'badge-success' : 'badge-warning'}">
+                            ${t.status || 'Belum'}
+                        </span>
+                    </td>
+                    <td>${t.dicatat_oleh || '-'}</td>
+                </tr>
+            `).join('');
+        }
+    </script>
+
+    <style>
+        .calculation-preview {
+            margin: 20px 0;
+        }
+        
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .calc-row:last-child {
+            border-bottom: none;
+        }
+        
+        .calc-row.total {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .filter-group .form-control {
+            min-width: 120px;
+        }
+        
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success-color);
+        }
+        
+        .badge-warning {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--warning-color);
+        }
+    </style>
+</body>
+</html>

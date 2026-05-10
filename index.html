@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Bersih Sumber Agung</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="loading-screen">
+        <div class="spinner"></div>
+        <p>Memuat...</p>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Cek apakah sudah login, kalau ya redirect ke dashboard
+        if (sessionStorage.getItem('token') && sessionStorage.getItem('nama_petugas')) {
+            window.location.href = 'dashboard.html';
+        } else {
+            // Redirect ke halaman login
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

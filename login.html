@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Air Bersih Sumber Agung</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="logo">💧</div>
+                <h1>Air Bersih Sumber Agung</h1>
+                <p>Sistem Manajemen Tagihan Air</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="username" placeholder="Masukkan username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Masukkan password">
+                </div>
+
+                <div id="loginError" class="error-message" style="display: none;"></div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+                    <span class="btn-text">Masuk</span>
+                    <span class="btn-loader" style="display: none;">
+                        <div class="spinner-small"></div>
+                    </span>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <a href="cek-tagihan.html" class="link">Cek Tagihan Tanpa Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Jika sudah login, redirect ke dashboard
+        if (sessionStorage.getItem('token')) {
+            window.location.href = 'dashboard.html';
+        }
+
+        // Handle form login
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const btnText = loginBtn.querySelector('.btn-text');
+            const btnLoader = loginBtn.querySelector('.btn-loader');
+            const errorDiv = document.getElementById('loginError');
+
+            // Tampilkan loading
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'inline-flex';
+            loginBtn.disabled = true;
+            errorDiv.style.display = 'none';
+
+            try {
+                const response = await fetchWithJSONP(SCRIPT_URL, {
+                    action: 'login',
+                    username: username,
+                    password: password
+                });
+
+                if (response.success && response.token) {
+                    // Simpan token dan info petugas
+                    sessionStorage.setItem('token', response.token);
+                    sessionStorage.setItem('nama_petugas', response.nama_petugas || username);
+                    sessionStorage.setItem('level', response.level || 'admin');
+
+                    // Redirect ke dashboard
+                    window.location.href = 'dashboard.html';
+                } else {
+                    errorDiv.textContent = response.message || 'Username atau password salah';
+                    errorDiv.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                errorDiv.textContent = 'Terjadi kesalahan koneksi. Pastikan Anda terhubung ke internet.';
+                errorDiv.style.display = 'block';
+            } finally {
+                btnText.style.display = 'inline';
+                btnLoader.style.display = 'none';
+                loginBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

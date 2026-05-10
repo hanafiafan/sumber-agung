@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Tagihan - Air Bersih Sumber Agung</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="public-container">
+        <!-- Header -->
+        <header class="public-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">💧</div>
+                    <div class="org-info">
+                        <h1 id="orgNama">Air Bersih Sumber Agung</h1>
+                        <p id="orgAlamat">Jl. Contoh No. 123, Desa Example</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <a href="index.html" class="btn btn-outline">
+                        <span>🏠</span>
+                        <span>Beranda</span>
+                    </a>
+                    <a href="login.html" class="btn btn-primary">
+                        <span>👤</span>
+                        <span>Login Admin</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="public-main">
+            <div class="container">
+                <!-- Hero Section -->
+                <section class="hero-section">
+                    <div class="hero-content">
+                        <h2>🧾 Cek Tagihan Air Anda</h2>
+                        <p>Masukkan ID Pelanggan atau Nama untuk melihat riwayat tagihan Anda</p>
+                    </div>
+                </section>
+
+                <!-- Search Section -->
+                <section class="search-section">
+                    <div class="search-card">
+                        <form id="searchForm" class="search-form">
+                            <div class="form-group">
+                                <label for="searchInput">Cek Tagihan</label>
+                                <div class="search-input-group">
+                                    <input 
+                                        type="text" 
+                                        id="searchInput" 
+                                        class="form-control search-input" 
+                                        placeholder="Masukkan ID Pelanggan (SA-001) atau Nama"
+                                        required
+                                        autocomplete="off"
+                                    >
+                                    <button type="submit" class="btn btn-primary search-btn">
+                                        <span>🔍</span>
+                                        <span>Cari</span>
+                                    </button>
+                                </div>
+                                <small class="text-secondary">Contoh: SA-001 atau Ahmad Wijaya</small>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state" style="display: none;">
+                    <div class="loading-content">
+                        <div class="spinner"></div>
+                        <p>Mencari data pelanggan...</p>
+                    </div>
+                </div>
+
+                <!-- Not Found State -->
+                <div id="notFoundState" class="not-found-state" style="display: none;">
+                    <div class="not-found-content">
+                        <div class="not-found-icon">❌</div>
+                        <h3>Data Tidak Ditemukan</h3>
+                        <p>Pelanggan dengan ID atau nama tersebut tidak ditemukan. Silakan periksa kembali input Anda.</p>
+                        <button class="btn btn-primary" onclick="resetSearch()">Cari Lagi</button>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <section id="resultsSection" class="results-section" style="display: none;">
+                    <!-- Pelanggan Info -->
+                    <div class="pelanggan-info-card">
+                        <div class="info-header">
+                            <h3>👤 Informasi Pelanggan</h3>
+                        </div>
+                        <div class="info-body">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">ID Pelanggan:</span>
+                                    <span class="info-value" id="infoIdPelanggan">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Nama:</span>
+                                    <span class="info-value" id="infoNama">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Alamat:</span>
+                                    <span class="info-value" id="infoAlamat">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">RT:</span>
+                                    <span class="info-value" id="infoRT">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">No Meter:</span>
+                                    <span class="info-value" id="infoNoMeter">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">No HP:</span>
+                                    <span class="info-value" id="infoNoHP">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Riwayat Tagihan -->
+                    <div class="riwayat-card">
+                        <div class="riwayat-header">
+                            <h3>📋 Riwayat Tagihan (6 Bulan Terakhir)</h3>
+                            <button class="btn btn-outline btn-sm" id="btnCetakRiwayat">
+                                <span>🖨️</span>
+                                <span>Cetak</span>
+                            </button>
+                        </div>
+                        <div class="riwayat-body">
+                            <div class="table-responsive">
+                                <table class="data-table" id="tabelRiwayat">
+                                    <thead>
+                                        <tr>
+                                            <th>Periode</th>
+                                            <th>Pemakaian</th>
+                                            <th>Biaya Air</th>
+                                            <th>Abonemen</th>
+                                            <th>Total</th>
+                                            <th>Status</th>
+                                            <th>Tanggal Bayar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabelRiwayatBody">
+                                        <tr>
+                                            <td colspan="7" class="text-center">Memuat data...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- Summary -->
+                            <div class="riwayat-summary" id="riwayatSummary">
+                                <div class="summary-row">
+                                    <span>Total Tagihan:</span>
+                                    <span id="summaryTotal">Rp 0</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Sudah Lunas:</span>
+                                    <span id="summaryLunas" class="text-success">Rp 0</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Belum Lunas:</span>
+                                    <span id="summaryBelum" class="text-warning">Rp 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" onclick="resetSearch()">
+                            <span>🔄</span>
+                            <span>Cek Pelanggan Lain</span>
+                        </button>
+                        <button class="btn btn-success" id="btnCetakStruk">
+                            <span>🧾</span>
+                            <span>Cetak Tagihan Saya</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="public-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>💧 Air Bersih Sumber Agung</h4>
+                        <p id="footerAlamat">Jl. Contoh No. 123, Desa Example</p>
+                        <p id="footerTelp">📞 (021) 1234-5678</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Layanan</h4>
+                        <p>🕐 Senin - Jumat: 08:00 - 16:00</p>
+                        <p>🕐 Sabtu: 08:00 - 12:00</p>
+                        <p>📞 Hotline: 0812-3456-7890</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Bantuan</h4>
+                        <p>📧 Email: info@sumberagung.com</p>
+                        <p>💬 WhatsApp: 0812-3456-7890</p>
+                        <p>🌐 www.sumberagung.com</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Air Bersih Sumber Agung. All rights reserved.</p>
+                    <p>Dikembangkan dengan ❤️ untuk kemudahan warga</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // API Configuration
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby_g3DZ4LRjY0yZv-8El6awdznfkn5edVG4DeUbibCs4zgc1un7nQ2QkkZrDlagGE2K/exec';
+        
+        // Global variables
+        let currentPelanggan = null;
+        let riwayatTagihan = [];
+        let pengaturan = {};
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+            setupEventListeners();
+        });
+
+        // Initialize page
+        async function initializePage() {
+            try {
+                // Load pengaturan untuk header dan footer
+                await loadPengaturan();
+                
+                // Setup search suggestions
+                setupSearchSuggestions();
+                
+            } catch (error) {
+                console.error('Error initializing page:', error);
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Search form
+            document.getElementById('searchForm').addEventListener('submit', cariPelanggan);
+            
+            // Action buttons
+            document.getElementById('btnCetakRiwayat').addEventListener('click', cetakRiwayat);
+            document.getElementById('btnCetakStruk').addEventListener('click', cetakStruk);
+            
+            // Search input enter key
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    cariPelanggan(e);
+                }
+            });
+        }
+
+        // Load pengaturan
+        async function loadPengaturan() {
+            try {
+                const response = await apiGetPengaturan();
+                pengaturan = response || {};
+                
+                // Update header dan footer
+                document.getElementById('orgNama').textContent = pengaturan.nama_organisasi || 'Air Bersih Sumber Agung';
+                document.getElementById('orgAlamat').textContent = pengaturan.alamat || 'Jl. Contoh No. 123, Desa Example';
+                document.getElementById('footerAlamat').textContent = pengaturan.alamat || 'Jl. Contoh No. 123, Desa Example';
+                document.getElementById('footerTelp').textContent = pengaturan.no_telp ? `📞 ${pengaturan.no_telp}` : '📞 (021) 1234-5678';
+                
+            } catch (error) {
+                console.error('Error loading pengaturan:', error);
+                // Use default values if failed
+            }
+        }
+
+        // Setup search suggestions (optional)
+        async function setupSearchSuggestions() {
+            try {
+                const response = await apiGetPelanggan();
+                const pelanggan = response || [];
+                
+                // Create datalist for suggestions
+                const datalist = document.createElement('datalist');
+                datalist.id = 'pelangganSuggestions';
+                
+                pelanggan.forEach(p => {
+                    if (p.status_aktif === 'Aktif') {
+                        const option = document.createElement('option');
+                        option.value = p.id_pelanggan;
+                        option.textContent = `${p.id_pelanggan} - ${p.nama}`;
+                        datalist.appendChild(option);
+                    }
+                });
+                
+                document.getElementById('searchInput').setAttribute('list', 'pelangganSuggestions');
+                document.body.appendChild(datalist);
+                
+            } catch (error) {
+                console.error('Error setting up suggestions:', error);
+            }
+        }
+
+        // Cari pelanggan
+        async function cariPelanggan(e) {
+            e.preventDefault();
+            
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) {
+                showToast('Masukkan ID Pelanggan atau nama', 'warning');
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('loadingState').style.display = 'block';
+            document.getElementById('notFoundState').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'none';
+            
+            try {
+                // Cari pelanggan dengan simple JSONP
+                const pelangganResponse = await callAPI({ 
+                    action: 'searchPelanggan', 
+                    query: query 
+                });
+                
+                const pelanggan = pelangganResponse && pelangganResponse.length > 0 ? pelangganResponse[0] : null;
+                
+                if (!pelanggan) {
+                    document.getElementById('loadingState').style.display = 'none';
+                    document.getElementById('notFoundState').style.display = 'block';
+                    return;
+                }
+                
+                currentPelanggan = pelanggan;
+                
+                // Load riwayat tagihan
+                const tagihanResponse = await callAPI({ 
+                    action: 'cekTagihanWarga', 
+                    id_pelanggan: pelanggan.id_pelanggan 
+                });
+                
+                riwayatTagihan = tagihanResponse || [];
+                
+                // Tampilkan hasil
+                tampilkanHasil();
+                
+            } catch (error) {
+                console.error('Error searching pelanggan:', error);
+                showToast('Gagal mencari data pelanggan', 'error');
+                document.getElementById('loadingState').style.display = 'none';
+            }
+        }
+        
+        // Simple API call function (sama seperti di test-api.html)
+        function callAPI(params) {
+            return new Promise((resolve, reject) => {
+                const callbackName = 'jsonp_cb_' + Date.now();
+                const script = document.createElement('script');
+                
+                // Add callback parameter
+                params.callback = callbackName;
+                
+                // Build query string
+                const queryString = Object.keys(params)
+                    .map(key => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`)
+                    .join('&');
+                
+                script.src = `${SCRIPT_URL}?${queryString}`;
+                
+                window[callbackName] = function(data) {
+                    document.head.removeChild(script);
+                    delete window[callbackName];
+                    resolve(data);
+                };
+                
+                script.onerror = function() {
+                    document.head.removeChild(script);
+                    delete window[callbackName];
+                    reject(new Error('Script loading failed'));
+                };
+                
+                document.head.appendChild(script);
+            });
+        }
+
+        // Tampilkan hasil pencarian
+        function tampilkanHasil() {
+            // Hide loading dan not found
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('notFoundState').style.display = 'none';
+            
+            // Tampilkan results section
+            document.getElementById('resultsSection').style.display = 'block';
+            
+            // Update info pelanggan
+            document.getElementById('infoIdPelanggan').textContent = currentPelanggan.id_pelanggan;
+            document.getElementById('infoNama').textContent = currentPelanggan.nama;
+            document.getElementById('infoAlamat').textContent = currentPelanggan.alamat;
+            document.getElementById('infoRT').textContent = currentPelanggan.rt || '-';
+            document.getElementById('infoNoMeter').textContent = currentPelanggan.no_meter;
+            document.getElementById('infoNoHP').textContent = currentPelanggan.no_hp || '-';
+            
+            // Tampilkan riwayat tagihan
+            tampilkanRiwayatTagihan();
+            
+            // Scroll ke results
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Tampilkan riwayat tagihan
+        function tampilkanRiwayatTagihan() {
+            const tbody = document.getElementById('tabelRiwayatBody');
+            
+            if (riwayatTagihan.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center">Belum ada riwayat tagihan</td></tr>';
+                document.getElementById('riwayatSummary').style.display = 'none';
+                return;
+            }
+            
+            // Sort by periode terbaru
+            riwayatTagihan.sort((a, b) => {
+                if (b.tahun !== a.tahun) return b.tahun - a.tahun;
+                return b.bulan - a.bulan;
+            });
+            
+            // Ambil 6 bulan terakhir
+            const enamBulanTerakhir = riwayatTagihan.slice(0, 6);
+            
+            tbody.innerHTML = enamBulanTerakhir.map(t => {
+                const statusClass = t.status === 'Lunas' ? 'badge-success' : 'badge-warning';
+                const statusText = t.status === 'Lunas' ? '✅ Lunas' : '⏳ Belum';
+                
+                return `
+                    <tr>
+                        <td class="text-center">${getNamaBulan(parseInt(t.bulan))} ${t.tahun}</td>
+                        <td class="text-right">${t.pemakaian} m³</td>
+                        <td class="text-right">${formatRupiah(t.biaya_air)}</td>
+                        <td class="text-right">${formatRupiah(t.biaya_abonemen)}</td>
+                        <td class="text-right"><strong>${formatRupiah(t.total)}</strong></td>
+                        <td class="text-center">
+                            <span class="badge ${statusClass}">${statusText}</span>
+                        </td>
+                        <td class="text-center">${t.tanggal_bayar || '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+            
+            // Update summary
+            updateRiwayatSummary(enamBulanTerakhir);
+        }
+
+        // Update riwayat summary
+        function updateRiwayatSummary(tagihan) {
+            const total = tagihan.reduce((sum, t) => sum + parseFloat(t.total || 0), 0);
+            const lunas = tagihan.filter(t => t.status === 'Lunas').reduce((sum, t) => sum + parseFloat(t.total || 0), 0);
+            const belum = total - lunas;
+            
+            document.getElementById('summaryTotal').textContent = formatRupiah(total);
+            document.getElementById('summaryLunas').textContent = formatRupiah(lunas);
+            document.getElementById('summaryBelum').textContent = formatRupiah(belum);
+            document.getElementById('riwayatSummary').style.display = 'block';
+        }
+
+        // Reset search
+        function resetSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('notFoundState').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'none';
+            currentPelanggan = null;
+            riwayatTagihan = [];
+            
+            // Focus ke search input
+            document.getElementById('searchInput').focus();
+        }
+
+        // Cetak riwayat
+        function cetakRiwayat() {
+            if (!currentPelanggan || riwayatTagihan.length === 0) {
+                showToast('Tidak ada data yang bisa dicetak', 'warning');
+                return;
+            }
+            
+            printElement('#resultsSection');
+        }
+
+        // Cetak struk (generate struk untuk semua tagihan)
+        function cetakStruk() {
+            if (!currentPelanggan || riwayatTagihan.length === 0) {
+                showToast('Tidak ada data yang bisa dicetak', 'warning');
+                return;
+            }
+            
+            // Generate struk content
+            const strukContent = generateStrukLengkap();
+            
+            // Create print window
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Struk Tagihan - ${currentPelanggan.nama}</title>
+                    <style>
+                        body { font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.4; padding: 20px; }
+                        .struk-header { text-align: center; margin-bottom: 20px; }
+                        .struk-header h2 { margin: 0; color: #0D47A1; }
+                        .info-row { display: flex; justify-content: space-between; margin: 8px 0; }
+                        .tagihan-item { margin: 15px 0; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+                        .total-row { font-weight: bold; border-top: 1px solid #ddd; padding-top: 10px; }
+                        .badge-success { color: #4CAF50; }
+                        .badge-warning { color: #FF9800; }
+                        .footer { margin-top: 30px; text-align: center; font-size: 10px; color: #666; }
+                    </style>
+                </head>
+                <body>
+                    ${strukContent}
+                </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+            printWindow.close();
+        }
+
+        // Generate struk lengkap
+        function generateStrukLengkap() {
+            const tagihanAktif = riwayatTagihan.filter(t => t.status !== 'Lunas').slice(0, 3); // Max 3 tagihan belum lunas
+            
+            let struk = `
+                <div class="struk-header">
+                    <h2>💧 ${pengaturan.nama_organisasi || 'Air Bersih Sumber Agung'}</h2>
+                    <p>${pengaturan.alamat || 'Jl. Contoh No. 123'}</p>
+                    <hr>
+                </div>
+                
+                <div class="info-pelanggan">
+                    <div class="info-row">
+                        <span><strong>ID Pelanggan:</strong></span>
+                        <span><strong>${currentPelanggan.id_pelanggan}</strong></span>
+                    </div>
+                    <div class="info-row">
+                        <span><strong>Nama:</strong></span>
+                        <span><strong>${currentPelanggan.nama}</strong></span>
+                    </div>
+                    <div class="info-row">
+                        <span>Alamat:</span>
+                        <span>${currentPelanggan.alamat}</span>
+                    </div>
+                    <div class="info-row">
+                        <span>No HP:</span>
+                        <span>${currentPelanggan.no_hp || '-'}</span>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <h3>📋 Tagihan Belum Lunas</h3>
+            `;
+            
+            if (tagihanAktif.length === 0) {
+                struk += '<p><em>Semua tagihan sudah lunas. Terima kasih!</em></p>';
+            } else {
+                tagihanAktif.forEach((t, index) => {
+                    struk += `
+                        <div class="tagihan-item">
+                            <div class="info-row">
+                                <span><strong>${index + 1}. ${getNamaBulan(parseInt(t.bulan))} ${t.tahun}</strong></span>
+                                <span class="${t.status === 'Lunas' ? 'badge-success' : 'badge-warning'}">
+                                    ${t.status === 'Lunas' ? 'LUNAS' : 'BELUM LUNAS'}
+                                </span>
+                            </div>
+                            <div class="info-row">
+                                <span>Pemakaian: ${t.pemakaian} m³</span>
+                                <span>${formatRupiah(t.total)}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                const totalBelum = tagihanAktif.reduce((sum, t) => sum + parseFloat(t.total || 0), 0);
+                struk += `
+                    <div class="info-row total-row">
+                        <span><strong>TOTAL BELUM LUNAS:</strong></span>
+                        <span><strong>${formatRupiah(totalBelum)}</strong></span>
+                    </div>
+                `;
+            }
+            
+            struk += `
+                <div class="footer">
+                    <hr>
+                    <p><strong>Cetak tanggal:</strong> ${formatTanggalIndonesia(new Date(), true)}</p>
+                    <p>Struk ini sah sebagai bukti tagihan</p>
+                    <p>Terima kasih atas kepercayaan Anda</p>
+                </div>
+            `;
+            
+            return struk;
+        }
+    </script>
+
+    <style>
+        /* Public Page Styles */
+        .public-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .public-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+        }
+        
+        .org-info h1 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        
+        .org-info p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-outline {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .public-main {
+            padding: 40px 0;
+        }
+        
+        .hero-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .hero-content h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .hero-content p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        .search-section {
+            margin-bottom: 40px;
+        }
+        
+        .search-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .search-input-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-input {
+            flex: 1;
+        }
+        
+        .search-btn {
+            white-space: nowrap;
+        }
+        
+        .loading-state, .not-found-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .loading-content .spinner {
+            margin: 0 auto 20px;
+        }
+        
+        .not-found-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .not-found-content h3 {
+            color: var(--danger-color);
+            margin-bottom: 10px;
+        }
+        
+        .results-section {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pelanggan-info-card, .riwayat-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .info-header, .riwayat-header {
+            background: var(--secondary-color);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .info-header h3, .riwayat-header h3 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+        
+        .info-body, .riwayat-body {
+            padding: 20px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .info-label {
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        .info-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .riwayat-summary {
+            background: var(--secondary-color);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-top: 15px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .public-footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .footer-section p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 20px;
+            text-align: center;
+            opacity: 0.8;
+        }
+        
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success-color);
+        }
+        
+        .badge-warning {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--warning-color);
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .logo-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .search-input-group {
+                flex-direction: column;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+        
+        @media print {
+            .public-header, .action-buttons, .btn {
+                display: none !important;
+            }
+            
+            .public-main {
+                padding: 0;
+            }
+            
+            .pelanggan-info-card, .riwayat-card {
+                box-shadow: none;
+                border: 1px solid #000;
+            }
+        }
+    </style>
+</body>
+</html>

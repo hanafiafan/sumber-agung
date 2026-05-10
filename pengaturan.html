@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan - Air Bersih Sumber Agung</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-small">💧</div>
+            <div class="sidebar-title">
+                <span class="title-main">Sumber Agung</span>
+                <span class="title-sub">Admin Panel</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="pelanggan.html" class="nav-item">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">Pelanggan</span>
+            </a>
+            <a href="tagihan.html" class="nav-item">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Input Tagihan</span>
+            </a>
+            <a href="rekap.html" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Rekap</span>
+            </a>
+            <a href="pengaturan.html" class="nav-item active">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Pengaturan</span>
+            </a>
+            <a href="#" class="nav-item" id="logoutBtn">
+                <span class="nav-icon">🚪</span>
+                <span class="nav-text">Logout</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="petugas-info">
+                <span class="petugas-nama" id="petugasNama">Petugas</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <header class="top-header">
+            <button class="hamburger" id="hamburgerBtn">☰</button>
+            <h1>Pengaturan Sistem</h1>
+            <div class="header-date" id="headerDate"></div>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Tab Navigation -->
+            <div class="card mb-2">
+                <div class="card-body">
+                    <div class="tab-nav">
+                        <button class="tab-btn active" data-tab="identitas">🏢 Identitas Organisasi</button>
+                        <button class="tab-btn" data-tab="tarif">💰 Tarif & Biaya</button>
+                        <button class="tab-btn" data-tab="akun">👤 Manajemen Akun</button>
+                        <button class="tab-btn" data-tab="password">🔐 Ganti Password</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="card">
+                <div class="card-body">
+                    <!-- Tab Identitas -->
+                    <div class="tab-content active" id="tab-identitas">
+                        <h3>🏢 Identitas Organisasi</h3>
+                        <form id="formIdentitas">
+                            <div class="form-group">
+                                <label for="namaOrganisasi">Nama Organisasi *</label>
+                                <input type="text" id="namaOrganisasi" class="form-control" required placeholder="Air Bersih Sumber Agung">
+                            </div>
+                            <div class="form-group">
+                                <label for="alamatOrganisasi">Alamat *</label>
+                                <textarea id="alamatOrganisasi" class="form-control" rows="3" required placeholder="Jl. Contoh No. 123, RT 001/RW 002, Desa Example, Kec. Sample, Kab. Contoh"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="namaKetua">Nama Ketua/Pengelola *</label>
+                                    <input type="text" id="namaKetua" class="form-control" required placeholder="Nama Ketua">
+                                </div>
+                                <div class="form-group">
+                                    <label for="noTelp">No Telepon</label>
+                                    <input type="tel" id="noTelp" class="form-control" placeholder="08xx-xxxx-xxxx">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" class="form-control" placeholder="email@example.com">
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <span>💾</span>
+                                <span>Simpan Identitas</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Tab Tarif -->
+                    <div class="tab-content" id="tab-tarif">
+                        <h3>💰 Pengaturan Tarif & Biaya</h3>
+                        <form id="formTarif">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="tarifPerM3">Tarif per m³ (Rp) *</label>
+                                    <input type="number" id="tarifPerM3" class="form-control rupiah-input" required min="0" step="100" placeholder="2000">
+                                    <small class="text-secondary">Biaya per meter kubik air yang digunakan</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="biayaAbonemen">Biaya Abonemen Bulanan (Rp) *</label>
+                                    <input type="number" id="biayaAbonemen" class="form-control rupiah-input" required min="0" step="1000" placeholder="5000">
+                                    <small class="text-secondary">Biaya tetap per bulan</small>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="batasMinimumPemakaian">Batas Minimum Pemakaian (m³)</label>
+                                    <input type="number" id="batasMinimumPemakaian" class="form-control" min="0" step="0.001" placeholder="10">
+                                    <small class="text-secondary">Minimal pemakaian air yang dikenakan biaya</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="jatuhTempo">Jatuh Tempo (hari)</label>
+                                    <input type="number" id="jatuhTempo" class="form-control" min="1" max="31" placeholder="20">
+                                    <small class="text-secondary">Tanggal jatuh tempo pembayaran setiap bulan</small>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <span>💾</span>
+                                <span>Simpan Tarif</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Tab Akun -->
+                    <div class="tab-content" id="tab-akun">
+                        <h3>👤 Manajemen Akun Petugas</h3>
+                        <div class="section-actions mb-2">
+                            <button class="btn btn-primary" id="btnTambahAkun">
+                                <span>➕</span>
+                                <span>Tambah Akun Baru</span>
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="tabelAkun">
+                                <thead>
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Nama Petugas</th>
+                                        <th>Level</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabelAkunBody">
+                                    <tr>
+                                        <td colspan="5" class="text-center">Memuat data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab Password -->
+                    <div class="tab-content" id="tab-password">
+                        <h3>🔐 Ganti Password</h3>
+                        <form id="formPassword">
+                            <div class="alert alert-info">
+                                <strong>⚠️ Penting:</strong> Ganti password secara berkala untuk keamanan akun Anda.
+                            </div>
+                            <div class="form-group">
+                                <label for="currentPassword">Password Saat Ini *</label>
+                                <input type="password" id="currentPassword" class="form-control" required placeholder="Masukkan password lama">
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">Password Baru *</label>
+                                <input type="password" id="newPassword" class="form-control" required placeholder="Masukkan password baru (minimal 6 karakter)">
+                                <small class="text-secondary">Password minimal 6 karakter</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Konfirmasi Password Baru *</label>
+                                <input type="password" id="confirmPassword" class="form-control" required placeholder="Ketik ulang password baru">
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <span>🔐</span>
+                                <span>Ganti Password</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah/Edit Akun -->
+    <div class="modal" id="modalAkun">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalAkunTitle">Tambah Akun Baru</h3>
+                <button class="modal-close" onclick="tutupModalAkun()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="formAkun">
+                    <input type="hidden" id="akunId">
+                    <div class="form-group">
+                        <label for="akunUsername">Username *</label>
+                        <input type="text" id="akunUsername" class="form-control" required placeholder="username123">
+                    </div>
+                    <div class="form-group">
+                        <label for="akunNama">Nama Lengkap *</label>
+                        <input type="text" id="akunNama" class="form-control" required placeholder="Nama Petugas">
+                    </div>
+                    <div class="form-group">
+                        <label for="akunLevel">Level *</label>
+                        <select id="akunLevel" class="form-control" required>
+                            <option value="">-- Pilih Level --</option>
+                            <option value="admin">Admin</option>
+                            <option value="petugas">Petugas</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="passwordGroup">
+                        <label for="akunPassword">Password *</label>
+                        <input type="password" id="akunPassword" class="form-control" required placeholder="Minimal 6 karakter">
+                    </div>
+                    <div class="form-group">
+                        <label for="akunStatus">Status</label>
+                        <select id="akunStatus" class="form-control">
+                            <option value="Aktif">Aktif</option>
+                            <option value="Nonaktif">Nonaktif</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="tutupModalAkun()">Batal</button>
+                <button type="button" class="btn btn-primary" id="btnSimpanAkun">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Cek autentikasi
+        if (!checkAuth()) {
+            window.location.href = 'login.html';
+        }
+
+        // Global variables
+        let pengaturan = {};
+        let dataAkun = [];
+        let isEditAkun = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('petugasNama').textContent = sessionStorage.getItem('nama_petugas') || 'Petugas';
+            document.getElementById('headerDate').textContent = formatTanggalIndonesia(new Date());
+            
+            initializePage();
+            setupEventListeners();
+        });
+
+        // Initialize page
+        async function initializePage() {
+            try {
+                showLoading('Memuat data...');
+                
+                // Load data
+                await Promise.all([
+                    loadPengaturan(),
+                    loadAkun()
+                ]);
+                
+            } catch (error) {
+                console.error('Error initializing page:', error);
+                showToast('Gagal memuat data awal', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Tab navigation
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    switchTab(this.dataset.tab);
+                });
+            });
+            
+            // Forms
+            document.getElementById('formIdentitas').addEventListener('submit', simpanIdentitas);
+            document.getElementById('formTarif').addEventListener('submit', simpanTarif);
+            document.getElementById('formPassword').addEventListener('submit', gantiPassword);
+            document.getElementById('formAkun').addEventListener('submit', simpanAkun);
+            
+            // Akun management
+            document.getElementById('btnTambahAkun').addEventListener('click', bukaModalTambahAkun);
+            document.getElementById('btnSimpanAkun').addEventListener('click', simpanAkun);
+            
+            // Setup rupiah input
+            setupRupiahInput('#tarifPerM3');
+            setupRupiahInput('#biayaAbonemen');
+            
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                logout();
+            });
+            
+            // Mobile menu
+            document.getElementById('hamburgerBtn').addEventListener('click', function() {
+                document.getElementById('sidebar').classList.toggle('open');
+            });
+            
+            // Modal close on backdrop click
+            document.getElementById('modalAkun').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    tutupModalAkun();
+                }
+            });
+        }
+
+        // Switch tab
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+        }
+
+        // Load pengaturan
+        async function loadPengaturan() {
+            try {
+                const response = await apiGetPengaturan();
+                pengaturan = response || {};
+                
+                // Fill form identitas
+                document.getElementById('namaOrganisasi').value = pengaturan.nama_organisasi || '';
+                document.getElementById('alamatOrganisasi').value = pengaturan.alamat || '';
+                document.getElementById('namaKetua').value = pengaturan.nama_ketua || '';
+                document.getElementById('noTelp').value = pengaturan.no_telp || '';
+                document.getElementById('email').value = pengaturan.email || '';
+                
+                // Fill form tarif
+                document.getElementById('tarifPerM3').value = pengaturan.tarif_per_m3 || '';
+                document.getElementById('biayaAbonemen').value = pengaturan.biaya_abonemen || '';
+                document.getElementById('batasMinimumPemakaian').value = pengaturan.batas_minimum_pemakaian || '';
+                document.getElementById('jatuhTempo').value = pengaturan.jatuh_tempo || '';
+                
+            } catch (error) {
+                console.error('Error loading pengaturan:', error);
+                showToast('Gagal memuat pengaturan', 'error');
+            }
+        }
+
+        // Load akun
+        async function loadAkun() {
+            try {
+                const response = await fetchWithJSONP(SCRIPT_URL, {
+                    action: 'getAkun',
+                    token: sessionStorage.getItem('token')
+                });
+                
+                dataAkun = response || [];
+                tampilkanTabelAkun();
+                
+            } catch (error) {
+                console.error('Error loading akun:', error);
+                document.getElementById('tabelAkunBody').innerHTML = 
+                    '<tr><td colspan="5" class="text-center text-danger">Gagal memuat data</td></tr>';
+            }
+        }
+
+        // Tampilkan tabel akun
+        function tampilkanTabelAkun() {
+            const tbody = document.getElementById('tabelAkunBody');
+            
+            if (dataAkun.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center">Tidak ada data akun</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = dataAkun.map(akun => `
+                <tr>
+                    <td><strong>${akun.username}</strong></td>
+                    <td>${akun.nama_petugas}</td>
+                    <td class="text-center">
+                        <span class="badge ${akun.level === 'admin' ? 'badge-primary' : 'badge-secondary'}">
+                            ${akun.level}
+                        </span>
+                    </td>
+                    <td class="text-center">
+                        <span class="badge ${akun.status === 'Aktif' ? 'badge-success' : 'badge-danger'}">
+                            ${akun.status}
+                        </span>
+                    </td>
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-primary" onclick="editAkun('${akun.username}')" title="Edit">
+                            ✏️
+                        </button>
+                        <button class="btn btn-sm btn-warning" onclick="toggleStatusAkun('${akun.username}')" title="${akun.status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan'}">
+                            ${akun.status === 'Aktif' ? '🔒' : '🔓'}
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Simpan identitas
+        async function simpanIdentitas(e) {
+            e.preventDefault();
+            
+            const data = {
+                nama_organisasi: document.getElementById('namaOrganisasi').value.trim(),
+                alamat: document.getElementById('alamatOrganisasi').value.trim(),
+                nama_ketua: document.getElementById('namaKetua').value.trim(),
+                no_telp: document.getElementById('noTelp').value.trim(),
+                email: document.getElementById('email').value.trim()
+            };
+            
+            try {
+                const response = await apiUpdatePengaturan(data);
+                
+                if (response.success) {
+                    showToast('Identitas organisasi berhasil disimpan!', 'success');
+                    await loadPengaturan();
+                } else {
+                    showToast(response.message || 'Gagal menyimpan identitas', 'error');
+                }
+            } catch (error) {
+                console.error('Error saving identitas:', error);
+                showToast('Terjadi kesalahan saat menyimpan', 'error');
+            }
+        }
+
+        // Simpan tarif
+        async function simpanTarif(e) {
+            e.preventDefault();
+            
+            const data = {
+                tarif_per_m3: parseFloat(document.getElementById('tarifPerM3').value) || 0,
+                biaya_abonemen: parseFloat(document.getElementById('biayaAbonemen').value) || 0,
+                batas_minimum_pemakaian: parseFloat(document.getElementById('batasMinimumPemakaian').value) || 0,
+                jatuh_tempo: parseInt(document.getElementById('jatuhTempo').value) || 20
+            };
+            
+            try {
+                const response = await apiUpdatePengaturan(data);
+                
+                if (response.success) {
+                    showToast('Pengaturan tarif berhasil disimpan!', 'success');
+                    await loadPengaturan();
+                } else {
+                    showToast(response.message || 'Gagal menyimpan tarif', 'error');
+                }
+            } catch (error) {
+                console.error('Error saving tarif:', error);
+                showToast('Terjadi kesalahan saat menyimpan', 'error');
+            }
+        }
+
+        // Ganti password
+        async function gantiPassword(e) {
+            e.preventDefault();
+            
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validasi
+            if (newPassword !== confirmPassword) {
+                showToast('Password baru dan konfirmasi tidak cocok!', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showToast('Password minimal 6 karakter!', 'error');
+                return;
+            }
+            
+            try {
+                const success = await changePassword(currentPassword, newPassword);
+                if (success) {
+                    document.getElementById('formPassword').reset();
+                }
+            } catch (error) {
+                console.error('Error changing password:', error);
+            }
+        }
+
+        // Buka modal tambah akun
+        function bukaModalTambahAkun() {
+            isEditAkun = false;
+            document.getElementById('modalAkunTitle').textContent = 'Tambah Akun Baru';
+            document.getElementById('formAkun').reset();
+            document.getElementById('akunId').value = '';
+            document.getElementById('passwordGroup').style.display = 'block';
+            document.getElementById('akunPassword').required = true;
+            document.getElementById('akunStatus').value = 'Aktif';
+            document.getElementById('modalAkun').classList.add('show');
+        }
+
+        // Edit akun
+        function editAkun(username) {
+            const akun = dataAkun.find(a => a.username === username);
+            if (!akun) return;
+            
+            isEditAkun = true;
+            document.getElementById('modalAkunTitle').textContent = 'Edit Akun';
+            
+            // Isi form
+            document.getElementById('akunId').value = akun.username;
+            document.getElementById('akunUsername').value = akun.username;
+            document.getElementById('akunNama').value = akun.nama_petugas;
+            document.getElementById('akunLevel').value = akun.level;
+            document.getElementById('akunStatus').value = akun.status;
+            
+            // Hide password field for edit (optional)
+            document.getElementById('passwordGroup').style.display = 'none';
+            document.getElementById('akunPassword').required = false;
+            
+            document.getElementById('modalAkun').classList.add('show');
+        }
+
+        // Tutup modal akun
+        function tutupModalAkun() {
+            document.getElementById('modalAkun').classList.remove('show');
+            document.getElementById('formAkun').reset();
+        }
+
+        // Simpan akun
+        async function simpanAkun() {
+            const form = document.getElementById('formAkun');
+            
+            if (!isEditAkun && !form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            
+            const akunData = {
+                username: document.getElementById('akunUsername').value.trim(),
+                nama_petugas: document.getElementById('akunNama').value.trim(),
+                level: document.getElementById('akunLevel').value,
+                status: document.getElementById('akunStatus').value
+            };
+            
+            if (!isEditAkun) {
+                akunData.password = document.getElementById('akunPassword').value;
+            }
+            
+            const btnSimpan = document.getElementById('btnSimpanAkun');
+            const originalText = btnSimpan.textContent;
+            
+            try {
+                btnSimpan.disabled = true;
+                btnSimpan.innerHTML = '<div class="spinner-small"></div> Menyimpan...';
+                
+                const action = isEditAkun ? 'updateAkun' : 'addAkun';
+                const response = await postWithData(SCRIPT_URL, {
+                    action: action,
+                    ...akunData,
+                    token: sessionStorage.getItem('token')
+                });
+                
+                if (response.success) {
+                    showToast(isEditAkun ? 'Akun berhasil diupdate!' : 'Akun berhasil ditambahkan!', 'success');
+                    tutupModalAkun();
+                    loadAkun();
+                } else {
+                    showToast(response.message || 'Gagal menyimpan akun', 'error');
+                }
+            } catch (error) {
+                console.error('Error saving akun:', error);
+                showToast('Terjadi kesalahan saat menyimpan akun', 'error');
+            } finally {
+                btnSimpan.disabled = false;
+                btnSimpan.textContent = originalText;
+            }
+        }
+
+        // Toggle status akun
+        async function toggleStatusAkun(username) {
+            const akun = dataAkun.find(a => a.username === username);
+            if (!akun) return;
+            
+            // Prevent disabling current user
+            if (username === sessionStorage.getItem('username')) {
+                showToast('Tidak dapat menonaktifkan akun yang sedang digunakan!', 'warning');
+                return;
+            }
+            
+            const action = akun.status === 'Aktif' ? 'menonaktifkan' : 'mengaktifkan';
+            const confirmMessage = `Apakah Anda yakin ingin ${action} akun ${akun.nama_petugas}?`;
+            
+            if (!await showConfirm(confirmMessage)) return;
+            
+            try {
+                const newStatus = akun.status === 'Aktif' ? 'Nonaktif' : 'Aktif';
+                const response = await postWithData(SCRIPT_URL, {
+                    action: 'updateAkun',
+                    username: username,
+                    status: newStatus,
+                    token: sessionStorage.getItem('token')
+                });
+                
+                if (response.success) {
+                    showToast(`Akun berhasil ${action}!`, 'success');
+                    loadAkun();
+                } else {
+                    showToast(response.message || 'Gagal mengupdate status', 'error');
+                }
+            } catch (error) {
+                console.error('Error toggling status:', error);
+                showToast('Terjadi kesalahan', 'error');
+            }
+        }
+    </script>
+
+    <style>
+        .tab-nav {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid var(--border-color);
+            overflow-x: auto;
+        }
+        
+        .tab-btn {
+            padding: 12px 20px;
+            border: none;
+            background: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        
+        .tab-btn:hover {
+            color: var(--primary-color);
+            background: var(--secondary-color);
+        }
+        
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+            background: var(--secondary-color);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tab-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        .section-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .alert-info {
+            background: rgba(33, 150, 243, 0.1);
+            color: var(--primary-color);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .badge-primary {
+            background: rgba(13, 71, 161, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .badge-secondary {
+            background: rgba(117, 117, 117, 0.1);
+            color: var(--text-secondary);
+        }
+        
+        .badge-success {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success-color);
+        }
+        
+        .badge-danger {
+            background: rgba(244, 67, 54, 0.1);
+            color: var(--danger-color);
+        }
+        
+        small.text-secondary {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: block;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .tab-nav {
+                flex-wrap: nowrap;
+                overflow-x: scroll;
+            }
+            
+            .tab-btn {
+                flex-shrink: 0;
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</body>
+</html>

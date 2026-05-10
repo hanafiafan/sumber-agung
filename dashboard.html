@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Air Bersih Sumber Agung</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-small">💧</div>
+            <div class="sidebar-title">
+                <span class="title-main">Sumber Agung</span>
+                <span class="title-sub">Admin Panel</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="pelanggan.html" class="nav-item">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">Pelanggan</span>
+            </a>
+            <a href="tagihan.html" class="nav-item">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Input Tagihan</span>
+            </a>
+            <a href="rekap.html" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Rekap</span>
+            </a>
+            <a href="pengaturan.html" class="nav-item">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Pengaturan</span>
+            </a>
+            <a href="#" class="nav-item" id="logoutBtn">
+                <span class="nav-icon">🚪</span>
+                <span class="nav-text">Logout</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="petugas-info">
+                <span class="petugas-nama" id="petugasNama">Petugas</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <header class="top-header">
+            <button class="hamburger" id="hamburgerBtn">☰</button>
+            <h1>Dashboard</h1>
+            <div class="header-date" id="headerDate"></div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalPelanggan">-</span>
+                        <span class="stat-label">Total Pelanggan Aktif</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalTagihan">-</span>
+                        <span class="stat-label">Total Tagihan Bulan Ini</span>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-success">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="sudahLunas">-</span>
+                        <span class="stat-label">Sudah Lunas</span>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-warning">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="belumLunas">-</span>
+                        <span class="stat-label">Belum Lunas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>⚠️ Tagihan Belum Lunas Terbaru</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table" id="tabelBelumLunas">
+                            <thead>
+                                <tr>
+                                    <th>ID Pelanggan</th>
+                                    <th>Nama</th>
+                                    <th>Bulan/Tahun</th>
+                                    <th>Total</th>
+                                    <th>Jatuh Tempo</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelBelumLunasBody">
+                                <tr>
+                                    <td colspan="6" class="text-center">Memuat data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Cek autentikasi
+        if (!checkAuth()) {
+            window.location.href = 'login.html';
+        }
+
+        // Tampilkan nama petugas
+        document.getElementById('petugasNama').textContent = sessionStorage.getItem('nama_petugas') || 'Petugas';
+        document.getElementById('headerDate').textContent = formatTanggalIndonesia(new Date());
+
+        // Load data dashboard
+        async function loadDashboard() {
+            try {
+                const today = new Date();
+                const bulan = today.getMonth() + 1;
+                const tahun = today.getFullYear();
+
+                // Ambil data pelanggan
+                const pelanggan = await fetchWithJSONP(SCRIPT_URL, {
+                    action: 'getPelanggan'
+                });
+
+                // Ambil tagihan bulan ini
+                const tagihan = await fetchWithJSONP(SCRIPT_URL, {
+                    action: 'getTagihan',
+                    bulan: bulan,
+                    tahun: tahun
+                });
+
+                // Update statistik
+                document.getElementById('totalPelanggan').textContent = pelanggan.length;
+
+                let totalTagihan = 0;
+                let sudahLunas = 0;
+                let belumLunasArr = [];
+
+                tagihan.forEach(t => {
+                    totalTagihan += parseFloat(t.total) || 0;
+                    if (t.status === 'Lunas') {
+                        sudahLunas++;
+                    } else {
+                        belumLunasArr.push(t);
+                    }
+                });
+
+                document.getElementById('totalTagihan').textContent = formatRupiah(totalTagihan);
+                document.getElementById('sudahLunas').textContent = sudahLunas;
+                document.getElementById('belumLunas').textContent = belumLunasArr.length;
+
+                // Tampilkan 10 tagihan belum lunas terbaru
+                const tbody = document.getElementById('tabelBelumLunasBody');
+                tbody.innerHTML = '';
+
+                if (belumLunasArr.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center text-success">🎉 Semua tagihan sudah lunas!</td></tr>';
+                } else {
+                    const terbaru = belumLunasArr.slice(0, 10);
+                    terbaru.forEach(t => {
+                        const bulanNama = getNamaBulan(parseInt(t.bulan));
+                        tbody.innerHTML += `
+                            <tr>
+                                <td><strong>${t.id_pelanggan}</strong></td>
+                                <td>${t.nama_pelanggan}</td>
+                                <td>${bulanNama} ${t.tahun}</td>
+                                <td>${formatRupiah(t.total)}</td>
+                                <td>${t.tanggal_bayar || '-'}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="markLunas('${t.id_tagihan}')">
+                                        ✅ Lunas
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                showToast('Gagal memuat data dashboard', 'error');
+            }
+        }
+
+        // Mark tagihan lunas
+        async function markLunas(idTagihan) {
+            if (!confirm('Tandai tagihan ini sebagai lunas?')) return;
+
+            try {
+                const result = await fetchWithJSONP(SCRIPT_URL, {
+                    action: 'updateStatusBayar',
+                    id_tagihan: idTagihan,
+                    status: 'Lunas',
+                    tanggal_bayar: formatTanggalISO(new Date()),
+                    token: sessionStorage.getItem('token')
+                });
+
+                if (result.success) {
+                    showToast('Tagihan ditandai lunas!');
+                    loadDashboard();
+                } else {
+                    showToast(result.message || 'Gagal mengupdate', 'error');
+                }
+            } catch (error) {
+                console.error('Error marking lunas:', error);
+                showToast('Terjadi kesalahan', 'error');
+            }
+        }
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            logout();
+        });
+
+        // Mobile menu toggle
+        document.getElementById('hamburgerBtn').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('open');
+        });
+
+        // Tutup sidebar saat klik di luar (mobile)
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const hamburger = document.getElementById('hamburgerBtn');
+            if (window.innerWidth <= 768 &&
+                !sidebar.contains(e.target) &&
+                !hamburger.contains(e.target) &&
+                sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // Load data saat halaman dimuat
+        loadDashboard();
+    </script>
+</body>
+</html>

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekap Tagihan - Air Bersih Sumber Agung</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-small">💧</div>
+            <div class="sidebar-title">
+                <span class="title-main">Sumber Agung</span>
+                <span class="title-sub">Admin Panel</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="pelanggan.html" class="nav-item">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">Pelanggan</span>
+            </a>
+            <a href="tagihan.html" class="nav-item">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Input Tagihan</span>
+            </a>
+            <a href="rekap.html" class="nav-item active">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Rekap</span>
+            </a>
+            <a href="pengaturan.html" class="nav-item">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Pengaturan</span>
+            </a>
+            <a href="#" class="nav-item" id="logoutBtn">
+                <span class="nav-icon">🚪</span>
+                <span class="nav-text">Logout</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="petugas-info">
+                <span class="petugas-nama" id="petugasNama">Petugas</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <header class="top-header">
+            <button class="hamburger" id="hamburgerBtn">☰</button>
+            <h1>Rekap & Status Pembayaran</h1>
+            <div class="header-date" id="headerDate"></div>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Filter Section -->
+            <div class="card mb-2">
+                <div class="card-body">
+                    <div class="filter-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="filterBulan">Bulan</label>
+                                <select id="filterBulan" class="form-control">
+                                    <option value="">Semua Bulan</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="filterTahun">Tahun</label>
+                                <select id="filterTahun" class="form-control">
+                                    <option value="">Semua Tahun</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="filterStatus">Status</label>
+                                <select id="filterStatus" class="form-control">
+                                    <option value="">Semua Status</option>
+                                    <option value="Lunas">Lunas</option>
+                                    <option value="Belum">Belum Lunas</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="searchPelanggan">Cari Pelanggan</label>
+                                <input type="text" id="searchPelanggan" class="form-control" placeholder="Nama atau ID pelanggan...">
+                            </div>
+                        </div>
+                        <div class="filter-actions">
+                            <button class="btn btn-primary" id="btnFilter">
+                                <span>🔍</span>
+                                <span>Filter</span>
+                            </button>
+                            <button class="btn btn-secondary" id="btnReset">
+                                <span>🔄</span>
+                                <span>Reset</span>
+                            </button>
+                            <button class="btn btn-success" id="btnExportCSV" data-table="#tabelRekap" data-filename="rekap-tagihan.csv">
+                                <span>📥</span>
+                                <span>Export CSV</span>
+                            </button>
+                            <button class="btn btn-info" id="btnPrint">
+                                <span>🖨️</span>
+                                <span>Cetak</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="stats-grid mb-2">
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalTagihan">0</span>
+                        <span class="stat-label">Total Tagihan</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-success">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalLunas">0</span>
+                        <span class="stat-label">Sudah Lunas</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-warning">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalBelum">0</span>
+                        <span class="stat-label">Belum Lunas</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalNominal">Rp 0</span>
+                        <span class="stat-label">Total Nominal</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabel Rekap -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>📊 Tabel Rekap Tagihan</h2>
+                    <div class="table-info text-secondary" id="tableInfo"></div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table searchable-table" id="tabelRekap">
+                            <thead>
+                                <tr>
+                                    <th data-sortable>No</th>
+                                    <th data-sortable>ID Pelanggan</th>
+                                    <th data-sortable>Nama</th>
+                                    <th data-sortable>Periode</th>
+                                    <th data-sortable>Pemakaian (m³)</th>
+                                    <th data-sortable>Biaya Air</th>
+                                    <th data-sortable>Abonemen</th>
+                                    <th data-sortable>Total</th>
+                                    <th data-sortable>Status</th>
+                                    <th data-sortable>Tanggal Bayar</th>
+                                    <th data-sortable>Petugas</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelRekapBody">
+                                <tr>
+                                    <td colspan="12" class="text-center">Memuat data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Summary Total -->
+                    <div class="table-summary" id="tableSummary" style="display: none;">
+                        <div class="summary-row">
+                            <span><strong>Total Semua Tagihan:</strong></span>
+                            <span id="summaryTotal" class="text-right"><strong>Rp 0</strong></span>
+                        </div>
+                        <div class="summary-row">
+                            <span><strong>Total Sudah Lunas:</strong></span>
+                            <span id="summaryLunas" class="text-right text-success">Rp 0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span><strong>Total Belum Lunas:</strong></span>
+                            <span id="summaryBelum" class="text-right text-warning">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Cetak Struk -->
+    <div class="modal" id="modalStruk">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title">🧾 Cetak Struk Pembayaran</h3>
+                <button class="modal-close" onclick="tutupModalStruk()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="strukContent" class="struk-print">
+                    <!-- Struk content akan di-generate dynamically -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="tutupModalStruk()">Tutup</button>
+                <button type="button" class="btn btn-primary" onclick="printStruk()">
+                    <span>🖨️</span>
+                    <span>Cetak Struk</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Cek autentikasi
+        if (!checkAuth()) {
+            window.location.href = 'login.html';
+        }
+
+        // Global variables
+        let dataTagihan = [];
+        let filteredData = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('petugasNama').textContent = sessionStorage.getItem('nama_petugas') || 'Petugas';
+            document.getElementById('headerDate').textContent = formatTanggalIndonesia(new Date());
+            
+            initializePage();
+            setupEventListeners();
+        });
+
+        // Initialize page
+        async function initializePage() {
+            try {
+                showLoading('Memuat data...');
+                
+                // Setup dropdowns
+                setupFilterDropdowns();
+                
+                // Load data
+                await loadDataTagihan();
+                
+            } catch (error) {
+                console.error('Error initializing page:', error);
+                showToast('Gagal memuat data awal', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Filter buttons
+            document.getElementById('btnFilter').addEventListener('click', applyFilters);
+            document.getElementById('btnReset').addEventListener('click', resetFilters);
+            
+            // Search
+            document.getElementById('searchPelanggan').addEventListener('input', debounce(function(e) {
+                searchTagihan(e.target.value);
+            }, 300));
+            
+            // Export & Print
+            document.getElementById('btnExportCSV').addEventListener('click', function() {
+                exportTableToCSV('#tabelRekap', 'rekap-tagihan.csv');
+            });
+            
+            document.getElementById('btnPrint').addEventListener('click', function() {
+                printElement('#tabelRekap');
+            });
+            
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                logout();
+            });
+            
+            // Mobile menu
+            document.getElementById('hamburgerBtn').addEventListener('click', function() {
+                document.getElementById('sidebar').classList.toggle('open');
+            });
+            
+            // Modal close on backdrop click
+            document.getElementById('modalStruk').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    tutupModalStruk();
+                }
+            });
+        }
+
+        // Setup filter dropdowns
+        function setupFilterDropdowns() {
+            const bulanSelect = document.getElementById('filterBulan');
+            const tahunSelect = document.getElementById('filterTahun');
+            const currentYear = new Date().getFullYear();
+            
+            // Setup bulan
+            const months = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            
+            bulanSelect.innerHTML = '<option value="">Semua Bulan</option>';
+            months.forEach((month, index) => {
+                const option = document.createElement('option');
+                option.value = index + 1;
+                option.textContent = month;
+                bulanSelect.appendChild(option);
+            });
+            
+            // Setup tahun (5 tahun ke belakang)
+            tahunSelect.innerHTML = '<option value="">Semua Tahun</option>';
+            for (let year = currentYear - 5; year <= currentYear; year++) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                tahunSelect.appendChild(option);
+            }
+            
+            // Set default ke bulan dan tahun sekarang
+            const now = new Date();
+            bulanSelect.value = now.getMonth() + 1;
+            tahunSelect.value = now.getFullYear();
+        }
+
+        // Load data tagihan
+        async function loadDataTagihan() {
+            try {
+                const bulan = document.getElementById('filterBulan').value;
+                const tahun = document.getElementById('filterTahun').value;
+                const status = document.getElementById('filterStatus').value;
+                
+                let params = {};
+                if (bulan) params.bulan = parseInt(bulan);
+                if (tahun) params.tahun = parseInt(tahun);
+                if (status) params.status = status;
+                
+                const response = await fetchWithJSONP(SCRIPT_URL, {
+                    action: 'getTagihan',
+                    ...params
+                });
+                
+                dataTagihan = response || [];
+                filteredData = [...dataTagihan];
+                
+                tampilkanTabel(filteredData);
+                updateSummary(filteredData);
+                updateTableInfo(filteredData.length);
+                
+            } catch (error) {
+                console.error('Error loading tagihan:', error);
+                document.getElementById('tabelRekapBody').innerHTML = 
+                    '<tr><td colspan="12" class="text-center text-danger">Gagal memuat data</td></tr>';
+            }
+        }
+
+        // Apply filters
+        function applyFilters() {
+            const bulan = document.getElementById('filterBulan').value;
+            const tahun = document.getElementById('filterTahun').value;
+            const status = document.getElementById('filterStatus').value;
+            
+            filteredData = dataTagihan.filter(t => {
+                if (bulan && t.bulan != bulan) return false;
+                if (tahun && t.tahun != tahun) return false;
+                if (status && t.status !== status) return false;
+                return true;
+            });
+            
+            tampilkanTabel(filteredData);
+            updateSummary(filteredData);
+            updateTableInfo(filteredData.length);
+        }
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('filterBulan').value = '';
+            document.getElementById('filterTahun').value = '';
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('searchPelanggan').value = '';
+            
+            filteredData = [...dataTagihan];
+            tampilkanTabel(filteredData);
+            updateSummary(filteredData);
+            updateTableInfo(filteredData.length);
+        }
+
+        // Search tagihan
+        function searchTagihan(query) {
+            if (!query) {
+                filteredData = [...dataTagihan];
+            } else {
+                const lowerQuery = query.toLowerCase();
+                filteredData = dataTagihan.filter(t => 
+                    t.id_pelanggan.toLowerCase().includes(lowerQuery) ||
+                    t.nama_pelanggan.toLowerCase().includes(lowerQuery)
+                );
+            }
+            
+            tampilkanTabel(filteredData);
+            updateSummary(filteredData);
+            updateTableInfo(filteredData.length);
+        }
+
+        // Tampilkan tabel
+        function tampilkanTabel(tagihan) {
+            const tbody = document.getElementById('tabelRekapBody');
+            
+            if (tagihan.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="12" class="text-center">Tidak ada data tagihan</td></tr>';
+                document.getElementById('tableSummary').style.display = 'none';
+                return;
+            }
+            
+            // Sort by periode terbaru
+            tagihan.sort((a, b) => {
+                if (b.tahun !== a.tahun) return b.tahun - a.tahun;
+                return b.bulan - a.bulan;
+            });
+            
+            tbody.innerHTML = tagihan.map((t, index) => `
+                <tr>
+                    <td class="text-center">${index + 1}</td>
+                    <td><strong>${t.id_pelanggan}</strong></td>
+                    <td>${t.nama_pelanggan}</td>
+                    <td class="text-center">${getNamaBulan(parseInt(t.bulan))} ${t.tahun}</td>
+                    <td class="text-right">${t.pemakaian}</td>
+                    <td class="text-right">${formatRupiah(t.biaya_air)}</td>
+                    <td class="text-right">${formatRupiah(t.biaya_abonemen)}</td>
+                    <td class="text-right"><strong>${formatRupiah(t.total)}</strong></td>
+                    <td class="text-center">
+                        <span class="badge ${t.status === 'Lunas' ? 'badge-success' : 'badge-warning'}">
+                            ${t.status || 'Belum'}
+                        </span>
+                    </td>
+                    <td class="text-center">${t.tanggal_bayar || '-'}</td>
+                    <td class="text-center">${t.dicatat_oleh || '-'}</td>
+                    <td class="text-center">
+                        ${t.status !== 'Lunas' ? 
+                            `<button class="btn btn-sm btn-success" onclick="markLunas('${t.id_tagihan}')" title="Tandai Lunas">
+                                ✅ Lunas
+                            </button>` : 
+                            `<button class="btn btn-sm btn-info" onclick="cetakStruk('${t.id_tagihan}')" title="Cetak Struk">
+                                🧾 Struk
+                            </button>`
+                        }
+                    </td>
+                </tr>
+            `).join('');
+            
+            document.getElementById('tableSummary').style.display = 'block';
+        }
+
+        // Update summary cards
+        function updateSummary(tagihan) {
+            const total = tagihan.length;
+            const lunas = tagihan.filter(t => t.status === 'Lunas').length;
+            const belum = total - lunas;
+            
+            const totalNominal = tagihan.reduce((sum, t) => sum + parseFloat(t.total || 0), 0);
+            const totalLunasNominal = tagihan.filter(t => t.status === 'Lunas').reduce((sum, t) => sum + parseFloat(t.total || 0), 0);
+            const totalBelumNominal = totalNominal - totalLunasNominal;
+            
+            document.getElementById('totalTagihan').textContent = total;
+            document.getElementById('totalLunas').textContent = lunas;
+            document.getElementById('totalBelum').textContent = belum;
+            document.getElementById('totalNominal').textContent = formatRupiah(totalNominal);
+            
+            // Update table summary
+            document.getElementById('summaryTotal').innerHTML = `<strong>${formatRupiah(totalNominal)}</strong>`;
+            document.getElementById('summaryLunas').innerHTML = formatRupiah(totalLunasNominal);
+            document.getElementById('summaryBelum').innerHTML = formatRupiah(totalBelumNominal);
+        }
+
+        // Update table info
+        function updateTableInfo(count) {
+            const info = document.getElementById('tableInfo');
+            const total = dataTagihan.length;
+            
+            if (count === total) {
+                info.textContent = `Menampilkan semua ${total} data`;
+            } else {
+                info.textContent = `Menampilkan ${count} dari ${total} data`;
+            }
+        }
+
+        // Mark tagihan lunas
+        async function markLunas(idTagihan) {
+            const tagihan = dataTagihan.find(t => t.id_tagihan === idTagihan);
+            if (!tagihan) return;
+            
+            const confirmMessage = `Tandai tagihan ${tagihan.nama_pelanggan} periode ${getNamaBulan(parseInt(tagihan.bulan))} ${tagihan.tahun} sebagai lunas?`;
+            
+            if (!await showConfirm(confirmMessage)) return;
+            
+            try {
+                const response = await apiUpdateStatusBayar(idTagihan, 'Lunas', formatTanggalISO(new Date()));
+                
+                if (response.success) {
+                    showToast('Tagihan ditandai lunas!', 'success');
+                    await loadDataTagihan();
+                } else {
+                    showToast(response.message || 'Gagal mengupdate status', 'error');
+                }
+            } catch (error) {
+                console.error('Error marking lunas:', error);
+                showToast('Terjadi kesalahan', 'error');
+            }
+        }
+
+        // Cetak struk
+        function cetakStruk(idTagihan) {
+            const tagihan = dataTagihan.find(t => t.id_tagihan === idTagihan);
+            if (!tagihan) return;
+            
+            const strukContent = generateStruk(tagihan);
+            document.getElementById('strukContent').innerHTML = strukContent;
+            document.getElementById('modalStruk').classList.add('show');
+        }
+
+        // Generate struk HTML
+        function generateStruk(tagihan) {
+            const periode = `${getNamaBulan(parseInt(tagihan.bulan))} ${tagihan.tahun}`;
+            const statusClass = tagihan.status === 'Lunas' ? 'text-success' : 'text-warning';
+            const statusText = tagihan.status === 'Lunas' ? 'LUNAS' : 'BELUM LUNAS';
+            
+            return `
+                <div class="struk-header">
+                    <h2>💧 AIR BERSIH SUMBER AGUNG</h2>
+                    <p>Jl. Contoh No. 123, RT 001/RW 002<br>Desa Example, Kec. Sample, Kab. Contoh</p>
+                    <hr>
+                </div>
+                
+                <div class="struk-body">
+                    <div class="info-row">
+                        <span>ID Pelanggan:</span>
+                        <span><strong>${tagihan.id_pelanggan}</strong></span>
+                    </div>
+                    <div class="info-row">
+                        <span>Nama:</span>
+                        <span><strong>${tagihan.nama_pelanggan}</strong></span>
+                    </div>
+                    <div class="info-row">
+                        <span>Periode:</span>
+                        <span><strong>${periode}</strong></span>
+                    </div>
+                    <div class="info-row">
+                        <span>Status:</span>
+                        <span class="${statusClass}"><strong>${statusText}</strong></span>
+                    </div>
+                    ${tagihan.tanggal_bayar ? `
+                        <div class="info-row">
+                            <span>Tanggal Bayar:</span>
+                            <span>${formatTanggalIndonesia(tagihan.tanggal_bayar)}</span>
+                        </div>
+                    ` : ''}
+                    <hr>
+                    
+                    <div class="detail-section">
+                        <h4>Rincian Pemakaian</h4>
+                        <div class="info-row">
+                            <span>Meter Bulan Lalu:</span>
+                            <span>${tagihan.meter_lalu} m³</span>
+                        </div>
+                        <div class="info-row">
+                            <span>Meter Bulan Ini:</span>
+                            <span>${tagihan.meter_ini} m³</span>
+                        </div>
+                        <div class="info-row">
+                            <span>Pemakaian:</span>
+                            <span><strong>${tagihan.pemakaian} m³</strong></span>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="rincian-section">
+                        <h4>Rincian Biaya</h4>
+                        <div class="info-row">
+                            <span>Biaya Air (${tagihan.pemakaian} m³ × Rp ${formatRupiah(tagihan.biaya_air / tagihan.pemakaian, false)}):</span>
+                            <span>${formatRupiah(tagihan.biaya_air)}</span>
+                        </div>
+                        <div class="info-row">
+                            <span>Biaya Abonemen:</span>
+                            <span>${formatRupiah(tagihan.biaya_abonemen)}</span>
+                        </div>
+                        <div class="info-row total-row">
+                            <span><strong>TOTAL BAYAR:</strong></span>
+                            <span><strong>${formatRupiah(tagihan.total)}</strong></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="struk-footer">
+                    <hr>
+                    <p><strong>Petugas:</strong> ${tagihan.dicatat_oleh || '-'}</p>
+                    <p class="terima-kasih">Terima kasih atas pembayaran Anda</p>
+                    <p class="info">Struk ini sah sebagai bukti pembayaran</p>
+                </div>
+            `;
+        }
+
+        // Tutup modal struk
+        function tutupModalStruk() {
+            document.getElementById('modalStruk').classList.remove('show');
+        }
+
+        // Print struk
+        function printStruk() {
+            printElement('#strukContent');
+        }
+    </script>
+
+    <style>
+        .filter-section {
+            margin-bottom: 0;
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .table-info {
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .table-summary {
+            background: var(--secondary-color);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-top: 15px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+        }
+        
+        .summary-row:first-child {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success-color);
+        }
+        
+        .badge-warning {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--warning-color);
+        }
+        
+        .modal-large {
+            max-width: 600px;
+        }
+        
+        .struk-print {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+            padding: 20px;
+            background: white;
+        }
+        
+        .struk-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .struk-header h2 {
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+        }
+        
+        .struk-header p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+        
+        .detail-section, .rincian-section {
+            margin: 15px 0;
+        }
+        
+        .detail-section h4, .rincian-section h4 {
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+        
+        .total-row {
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        
+        .struk-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+        }
+        
+        .struk-footer p {
+            margin: 5px 0;
+        }
+        
+        .terima-kasih {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .info {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        @media print {
+            .modal-large {
+                max-width: none;
+                width: 100%;
+                margin: 0;
+                box-shadow: none;
+            }
+            
+            .modal-header, .modal-footer {
+                display: none !important;
+            }
+            
+            .struk-print {
+                padding: 10px;
+            }
+        }
+    </style>
+</body>
+</html>
